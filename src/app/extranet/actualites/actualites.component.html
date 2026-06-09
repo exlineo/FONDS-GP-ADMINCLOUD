@@ -1,22 +1,27 @@
 <section>
-	<header>
-		<h1>Fonds de dotation Gérard Perrier</h1>
-		<h2>Gestion des collections et des notices</h2>
-	</header>
-	<article *ngFor="let actu of notifs.notifications; let i=index">
-			<hr>
+  <header>
+    <h1>Fonds de dotation Gérard Perrier</h1>
+    <h2>Gestion des collections et des notices</h2>
+  </header>
+  @for (actu of notifs.notifications; track actu; let i = $index) {
+    <article>
+      <hr>
+        <h2>
+          {{ actu.titre }}
+        </h2>
+        @if (actu.soustitre) {
+          <h3>
+            {{ actu.soustitre }}
+          </h3>
+        }
+        <p>
+          {{ actu.description }}
+        </p>
+        @if (actu.lien) {
+          <a [href]="actu.lien" target="_blank">En savoir plus</a>
+        }
+        <hr>
+        </article>
+      }
 
-		<h2>
-			{{ actu.titre }}
-		</h2>
-		<h3 *ngIf="actu.soustitre">
-			{{ actu.soustitre }}
-		</h3>
-		<p>
-			{{ actu.description }}
-		</p>
-		<a [href]="actu.lien" *ngIf="actu.lien" target="_blank">En savoir plus</a>
-		<hr>
-	</article>
-
-</section>
+    </section>
