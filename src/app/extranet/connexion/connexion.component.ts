@@ -1,5 +1,5 @@
 // Angular Library
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 // import { Router } from '@angular/router';
 // import { FormGroup, FormControl, FormGroupDirective, NgForm, Validators } from '@angular/forms';
 
@@ -15,6 +15,7 @@ import { UserModel } from '../systeme/modeles/user.modele';
     selector: 'app-connexion',
     templateUrl: './connexion.component.html',
     styleUrls: ['./connexion.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ConnexionComponent implements OnInit {

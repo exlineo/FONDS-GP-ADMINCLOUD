@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TokenService } from 'src/app/extranet/systeme/services/token.service';
 import { CloudGetService } from '../systeme/services/cloud-get.service';
 
@@ -6,6 +6,7 @@ import { CloudGetService } from '../systeme/services/cloud-get.service';
     selector: 'app-scan',
     templateUrl: './scan.component.html',
     styleUrls: ['./scan.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ScanComponent implements OnInit {

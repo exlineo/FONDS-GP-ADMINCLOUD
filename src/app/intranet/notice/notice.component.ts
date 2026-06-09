@@ -1,4 +1,4 @@
-import { Component, OnInit, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
+import { Component, OnInit, EventEmitter, Input, Output, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 
 import { UtilsService } from '../systeme/library/utils.service';
@@ -9,6 +9,7 @@ import { CloudGetService } from '../systeme/services/cloud-get.service';
     selector: 'app-notice',
     templateUrl: './notice.component.html',
     styleUrls: ['./notice.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NoticeComponent implements OnInit, OnDestroy {

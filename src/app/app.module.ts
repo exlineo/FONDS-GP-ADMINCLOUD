@@ -1,7 +1,7 @@
 // Angular Library
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MaterialModule } from './library/material-module';
@@ -40,6 +40,6 @@ import { AdminIntercepteur } from './extranet/systeme/services/admin.intercepteu
         NotificationService,
         { provide: HTTP_INTERCEPTORS, useClass: AdminIntercepteur, multi: true },
         { provide: HTTP_INTERCEPTORS, useClass: SecuriteIntercepteur, multi: true },
-        provideHttpClient(withInterceptorsFromDi())
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
     ] })
 export class AppModule { }

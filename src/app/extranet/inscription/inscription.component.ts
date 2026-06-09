@@ -1,5 +1,5 @@
 // Angular Library
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormControl, FormGroupDirective, NgForm, Validators } from '@angular/forms';
 
 // Service
@@ -11,6 +11,7 @@ import { MatDialogRef } from '@angular/material/dialog';
     selector: 'app-inscription',
     templateUrl: './inscription.component.html',
     styleUrls: ['./inscription.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InscriptionComponent implements OnInit {

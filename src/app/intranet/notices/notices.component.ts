@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { UtilsService } from '../systeme/library/utils.service';
 import { FiltrePipeModel, FiltreNotices } from '../systeme/modeles/pipes.modele';
@@ -11,6 +11,7 @@ import { NoticeCloudI } from '../systeme/modeles/Types';
     selector: 'app-notices',
     templateUrl: './notices.component.html',
     styleUrls: ['./notices.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NoticesComponent implements OnInit {

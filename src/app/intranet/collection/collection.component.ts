@@ -1,4 +1,4 @@
-import { Component, OnInit, EventEmitter, Input, Output } from '@angular/core';
+import { Component, OnInit, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { TokenService } from 'src/app/extranet/systeme/services/token.service';
 import { CollectionCloudI } from '../systeme/modeles/Types';
 import { CloudGetService } from '../systeme/services/cloud-get.service';
@@ -8,6 +8,7 @@ import { NotificationService } from '../../extranet/systeme/services/notificatio
     selector: 'app-collection',
     templateUrl: './collection.component.html',
     styleUrls: ['./collection.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CollectionComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CloudGetService } from '../systeme/services/cloud-get.service';
 import { TokenService } from 'src/app/extranet/systeme/services/token.service';
 import { NotificationService } from 'src/app/extranet/systeme/services/notification.service';
@@ -9,6 +9,7 @@ import { PrefixCloudI } from '../systeme/modeles/Types';
     selector: 'app-prefixs',
     templateUrl: './prefixs.component.html',
     styleUrls: ['./prefixs.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PrefixsComponent {
