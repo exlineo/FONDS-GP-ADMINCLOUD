@@ -70,14 +70,14 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "fonds-gp-admincloud:build"
+            "buildTarget": "fonds-gp-admincloud:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "fonds-gp-admincloud:build:production"
+              "buildTarget": "fonds-gp-admincloud:build:production"
             },
             "development": {
-              "browserTarget": "fonds-gp-admincloud:build:development"
+              "buildTarget": "fonds-gp-admincloud:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -85,7 +85,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "fonds-gp-admincloud:build"
+            "buildTarget": "fonds-gp-admincloud:build"
           }
         },
         "test": {
