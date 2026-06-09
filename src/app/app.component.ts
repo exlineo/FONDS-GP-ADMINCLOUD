@@ -3,9 +3,10 @@ import { ParamsService } from './extranet/systeme/services/params.service';
 // import { CloudGetService } from './intranet/systeme/services/cloud-get.service';
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.css'],
+    standalone: false
 })
 export class AppComponent {
   title = 'Nemateria';

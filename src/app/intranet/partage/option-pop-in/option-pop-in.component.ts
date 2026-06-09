@@ -5,9 +5,10 @@ import { MediaService } from "src/app/intranet/systeme/services/media.service";
 import { MediaModel } from "src/app/intranet/systeme/modeles/media.modele";
 
 @Component({
-	selector: 'app-option-pop-in',
-	templateUrl: './option-pop-in.component.html',
-	styleUrls: ['./option-pop-in.component.css']
+    selector: 'app-option-pop-in',
+    templateUrl: './option-pop-in.component.html',
+    styleUrls: ['./option-pop-in.component.css'],
+    standalone: false
 })
 export class OptionPopInComponent {
 	constructor(private bottomSheetRef: MatBottomSheetRef<OptionPopInComponent>, private notificationService: NotificationService, @Inject(MAT_BOTTOM_SHEET_DATA) public data: any, private mediaService: MediaService) { }

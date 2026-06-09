@@ -3,7 +3,8 @@ import { CloudGetService } from '../services/cloud-get.service';
 import { NoticeCloudI } from '../modeles/Types';
 
 @Pipe({
-	name: 'filtre'
+    name: 'filtre',
+    standalone: false
 })
 export class FiltrePipe implements PipeTransform {
 	public transform(values: any[], filter: any): any[] {
@@ -34,7 +35,8 @@ export class FiltrePipe implements PipeTransform {
 }
 /* Get media URL */
 @Pipe({
-	name: 'mediaUrl'
+    name: 'mediaUrl',
+    standalone: false
 })
 export class MediaUrlPipe implements PipeTransform {
   // constructor(private get:CloudGetService){}
@@ -47,7 +49,8 @@ export class MediaUrlPipe implements PipeTransform {
 }
 /* Return object if not string */
 @Pipe({
-	name: 'isString'
+    name: 'isString',
+    standalone: false
 })
 export class IsStringPipe implements PipeTransform {
   // constructor(private get:CloudGetService){}

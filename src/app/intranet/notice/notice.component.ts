@@ -6,10 +6,10 @@ import { AuthService } from '../../extranet/systeme/services/auth.service';
 import { CloudGetService } from '../systeme/services/cloud-get.service';
 
 @Component({
-	selector: 'app-notice',
-	templateUrl: './notice.component.html',
-	styleUrls: ['./notice.component.css'],
-
+    selector: 'app-notice',
+    templateUrl: './notice.component.html',
+    styleUrls: ['./notice.component.css'],
+    standalone: false
 })
 export class NoticeComponent implements OnInit, OnDestroy {
 	@Input()

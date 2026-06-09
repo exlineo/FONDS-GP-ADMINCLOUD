@@ -8,9 +8,10 @@ import { CloudGetService } from '../systeme/services/cloud-get.service';
 import { NoticeCloudI } from '../systeme/modeles/Types';
 
 @Component({
-	selector: 'app-notices',
-	templateUrl: './notices.component.html',
-	styleUrls: ['./notices.component.css']
+    selector: 'app-notices',
+    templateUrl: './notices.component.html',
+    styleUrls: ['./notices.component.css'],
+    standalone: false
 })
 export class NoticesComponent implements OnInit {
 

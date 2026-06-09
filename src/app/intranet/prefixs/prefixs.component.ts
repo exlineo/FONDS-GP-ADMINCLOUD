@@ -6,9 +6,10 @@ import { UtilsService } from '../systeme/library/utils.service';
 import { PrefixCloudI } from '../systeme/modeles/Types';
 
 @Component({
-  selector: 'app-prefixs',
-  templateUrl: './prefixs.component.html',
-  styleUrls: ['./prefixs.component.css']
+    selector: 'app-prefixs',
+    templateUrl: './prefixs.component.html',
+    styleUrls: ['./prefixs.component.css'],
+    standalone: false
 })
 export class PrefixsComponent {
 

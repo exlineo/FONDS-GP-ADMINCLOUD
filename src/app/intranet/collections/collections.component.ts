@@ -6,9 +6,10 @@ import { CloudGetService } from '../systeme/services/cloud-get.service';
 import { NotificationService } from '../../extranet/systeme/services/notification.service';
 
 @Component({
-	selector: 'app-collections',
-	templateUrl: './collections.component.html',
-	styleUrls: ['./collections.component.css']
+    selector: 'app-collections',
+    templateUrl: './collections.component.html',
+    styleUrls: ['./collections.component.css'],
+    standalone: false
 })
 export class CollectionsComponent implements OnInit {
 

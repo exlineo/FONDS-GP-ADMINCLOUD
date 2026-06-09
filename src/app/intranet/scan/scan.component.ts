@@ -3,9 +3,10 @@ import { TokenService } from 'src/app/extranet/systeme/services/token.service';
 import { CloudGetService } from '../systeme/services/cloud-get.service';
 
 @Component({
-  selector: 'app-scan',
-  templateUrl: './scan.component.html',
-  styleUrls: ['./scan.component.css']
+    selector: 'app-scan',
+    templateUrl: './scan.component.html',
+    styleUrls: ['./scan.component.css'],
+    standalone: false
 })
 export class ScanComponent implements OnInit {
 

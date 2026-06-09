@@ -8,9 +8,10 @@ import { NotificationService } from "src/app/extranet/systeme/services/notificat
 import { MatDialogRef } from '@angular/material/dialog';
 
 @Component({
-	selector: 'app-inscription',
-	templateUrl: './inscription.component.html',
-	styleUrls: ['./inscription.component.css']
+    selector: 'app-inscription',
+    templateUrl: './inscription.component.html',
+    styleUrls: ['./inscription.component.css'],
+    standalone: false
 })
 export class InscriptionComponent implements OnInit {
 	userForm = new FormGroup({

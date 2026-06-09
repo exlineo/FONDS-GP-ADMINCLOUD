@@ -12,9 +12,10 @@ import { InscriptionComponent } from "src/app/extranet/inscription/inscription.c
 import { UserModel } from '../systeme/modeles/user.modele';
 
 @Component({
-	selector: 'app-connexion',
-	templateUrl: './connexion.component.html',
-	styleUrls: ['./connexion.component.css']
+    selector: 'app-connexion',
+    templateUrl: './connexion.component.html',
+    styleUrls: ['./connexion.component.css'],
+    standalone: false
 })
 export class ConnexionComponent implements OnInit {
 
