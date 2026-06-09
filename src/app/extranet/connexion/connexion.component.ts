@@ -4,12 +4,13 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 // import { FormGroup, FormControl, FormGroupDirective, NgForm, Validators } from '@angular/forms';
 
 // Service
-import { AuthService } from "src/app/extranet/systeme/services/auth.service";
-import { NotificationService } from "src/app/extranet/systeme/services/notification.service";
+// import { NotificationService } from "src/app/extranet/systeme/services/notification.service";
 import { MatDialog } from '@angular/material/dialog';
 
-import { InscriptionComponent } from "src/app/extranet/inscription/inscription.component";
 import { UserModel } from '../systeme/modeles/user.modele';
+import { AuthService } from '../systeme/services/auth.service';
+import { NotificationService } from '../systeme/services/notification.service';
+import { InscriptionComponent } from '../inscription/inscription.component';
 
 @Component({
     selector: 'app-connexion',
@@ -45,7 +46,7 @@ export class ConnexionComponent implements OnInit {
 	 * @method openDialog() - ouvre une pop in d'inscription
 	 * @param event l'event du lien à prevent
 	 */
-	openDialog(event): void {
+	openDialog(event:any): void {
 		event.preventDefault();
 		const dialogRef = this.dialog.open(InscriptionComponent, {
 			width: '550px',

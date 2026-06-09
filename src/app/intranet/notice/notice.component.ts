@@ -14,13 +14,13 @@ import { CloudGetService } from '../systeme/services/cloud-get.service';
 })
 export class NoticeComponent implements OnInit, OnDestroy {
 	@Input()
-	idNotice: number | string;
+	idNotice!: number | string;
 
 	@Output()
 	fermer = new EventEmitter<boolean>();
 	update:boolean = false;
 
-	constructor(public get:CloudGetService, public utils:UtilsService, private dom:DomSanitizer, public auth:AuthService) {
+	constructor(public get:CloudGetService, public utils:UtilsService, public dom:DomSanitizer, public auth:AuthService) {
 		// this.noticeServ.getNotice(this.idNotice);
 	}
 

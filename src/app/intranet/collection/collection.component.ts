@@ -1,8 +1,8 @@
 import { Component, OnInit, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
-import { TokenService } from 'src/app/extranet/systeme/services/token.service';
 import { CollectionCloudI } from '../systeme/modeles/Types';
 import { CloudGetService } from '../systeme/services/cloud-get.service';
 import { NotificationService } from '../../extranet/systeme/services/notification.service';
+import { TokenService } from '../../extranet/systeme/services/token.service';
 
 @Component({
     selector: 'app-collection',
@@ -14,7 +14,7 @@ import { NotificationService } from '../../extranet/systeme/services/notificatio
 export class CollectionComponent implements OnInit {
 
 	@Input()
-	collection: CollectionCloudI; // Collection transmise à l'affichage
+	collection!: CollectionCloudI; // Collection transmise à l'affichage
 
 	@Input()
 	idCollection: any; // ID de la collection à afficher
@@ -74,7 +74,7 @@ export class CollectionComponent implements OnInit {
 	 * Mapper des données reçues pour faire une collection
 	 */
 	mapSet(set:any) {
-		let tmp: CollectionCloudI = <CollectionCloudI>{};
+		let tmp: any = <CollectionCloudI>{};
 		// Peupler les données dans la nouvelle collection
 		for (let o in set) {
 			if (tmp.hasOwnProperty(o) && o != '_id') {
@@ -84,7 +84,7 @@ export class CollectionComponent implements OnInit {
 		console.log(tmp);
 		tmp.series = new Set();
 		// Récupérer les séries dans le SET
-		set.documents.forEach(s => {
+		set.documents.forEach((s:any) => {
 			// console.log(s);
       if(s.nemateria.serie){
         const se = s.nemateria.serie;
@@ -102,7 +102,7 @@ export class CollectionComponent implements OnInit {
 		// this.colServ.notices = [];
 		// this.colServ.notifServ.notif('Les notices ont été intégrées dans la collection.');
 	}
-	supprimeNotice(id) {
+	supprimeNotice(id:string | number) {
 
 	}
 }

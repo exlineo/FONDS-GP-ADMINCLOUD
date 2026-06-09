@@ -7,7 +7,7 @@ import { NoticeCloudI } from '../modeles/Types';
     standalone: false
 })
 export class FiltrePipe implements PipeTransform {
-	public transform(values: any[], filter: any): any[] {
+	public transform(values: any[], filter: any): any[] | undefined {
 		if (!values || !values.length) return [];
 		if (!filter) return values;
 
@@ -56,6 +56,6 @@ export class IsStringPipe implements PipeTransform {
   // constructor(private get:CloudGetService){}
 	public transform(val:any) {
     if(!val) return;
-    console.log(val.filter( s => typeof s !== 'string'));
+    console.log(val.filter( (s:any) => typeof s !== 'string'));
 	}
 }

@@ -10,8 +10,10 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatTableModule } from '@angular/material/table';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 @NgModule({
+    imports:[MatExpansionModule],
     exports: [
         MatTableModule,
         MatExpansionModule,
@@ -23,6 +25,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
         MatRippleModule,
         MatSnackBarModule,
         MatTooltipModule,
+        MatFormFieldModule
     ]
 })
 export class MaterialModule { }

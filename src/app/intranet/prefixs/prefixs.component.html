@@ -52,7 +52,8 @@
       <h2>{{ l.t['SUR'] }}</h2>
       <p>
         <mat-icon [matTooltip]="l.t['ANNULE_DEL']" (click)="delete = false" class="grand">cancel</mat-icon>
-        <mat-icon [matTooltip]="l.t['VALIDE_DEL']" (click)="colServ.supprCollec(colServ.collection._id);delete = false" class="grand">check_circle</mat-icon>
+        <!-- <mat-icon [matTooltip]="l.t['VALIDE_DEL']" (click)="colServ.supprCollec(colServ.collection._id);delete = false" class="grand">check_circle</mat-icon> -->
+         <mat-icon [matTooltip]="l.t['VALIDE_DEL']" (click)="utils.alerte('Manque la fonction supprCollec');delete = false" class="grand">check_circle</mat-icon>
       </p>
     </article>
   </section>

@@ -62,17 +62,17 @@
 </section>
 <aside>
   @if (get.scannedData) {
-    <section class="selection" #f>
+    <section class="selection">
       <h2>Créer ou mettre à jour une collection à partir de ces données</h2>
       <article>
         <p>Vous pouvez choisir l'option 'Créer une nouvelle collection' ou sélectionner une collection existante pour la mettre à jour.</p>
         <select [(ngModel)]="idcollection" (change)="setIdCollection($event)">
           <option value=-1>Créer une nouvelle collection</option>
-          @for (c of get.scannedCollections; track c; let i = $index) {
+          @for (c of get.scannedData; track c; let i = $index) {
             <option [value]="i">Mettre à jour la collection : {{ c.title }}</option>
           }
         </select>
-        <form (submit)="get.sendCloudNotices()">
+        <form (submit)="get.sendCloudNotices()" #f="ngForm">
           <label>Titre *</label>
           <input name="title" required [(ngModel)]="get.scannedCollection.title" placeholder="Titre de la collection">
           <label>Alias *</label>
@@ -82,7 +82,7 @@
           <label>Description</label>
           <input name="description" [(ngModel)]="get.scannedCollection.description" placeholder="Pas d'espaces ni de caractères spéciaux">
           <label>Type *</label>
-          <select name="mediatype" [(ngModel)]="get.scannedCollection.type">
+          <select name="mediatype" [(ngModel)]="get.scannedCollection.typecollection">
             <option value="images">Images</option>
             <option value="multimedia">Multimédia</option>
           </select>

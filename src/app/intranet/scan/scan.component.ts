@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TokenService } from 'src/app/extranet/systeme/services/token.service';
 import { CloudGetService } from '../systeme/services/cloud-get.service';
+import { TokenService } from '../../extranet/systeme/services/token.service';
 
 @Component({
     selector: 'app-scan',
@@ -11,7 +11,7 @@ import { CloudGetService } from '../systeme/services/cloud-get.service';
 })
 export class ScanComponent implements OnInit {
 
-  dir:string; // Dossier en cours de scan
+  dir!:string; // Dossier en cours de scan
   idcollection:number = -1;
 
   constructor(public get:CloudGetService, public token:TokenService) { }

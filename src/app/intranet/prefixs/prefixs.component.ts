@@ -1,9 +1,9 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CloudGetService } from '../systeme/services/cloud-get.service';
-import { TokenService } from 'src/app/extranet/systeme/services/token.service';
-import { NotificationService } from 'src/app/extranet/systeme/services/notification.service';
 import { UtilsService } from '../systeme/library/utils.service';
 import { PrefixCloudI } from '../systeme/modeles/Types';
+import { TokenService } from '../../extranet/systeme/services/token.service';
+import { NotificationService } from '../../extranet/systeme/services/notification.service';
 
 @Component({
     selector: 'app-prefixs',
@@ -14,8 +14,9 @@ import { PrefixCloudI } from '../systeme/modeles/Types';
 })
 export class PrefixsComponent {
 
-  prefix:PrefixCloudI; // The prefix edited actually
+  prefix!:PrefixCloudI; // The prefix edited actually
   delete:boolean = false; // Ask confirmation before deleting prefix
+  detailsCollec:boolean = false;
 
   constructor(
     public tokenServ:TokenService,

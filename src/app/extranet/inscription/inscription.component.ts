@@ -3,9 +3,10 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormControl, FormGroupDirective, NgForm, Validators } from '@angular/forms';
 
 // Service
-import { AuthService } from "src/app/extranet/systeme/services/auth.service";
-import { NotificationService } from "src/app/extranet/systeme/services/notification.service";
 import { MatDialogRef } from '@angular/material/dialog';
+import { UserModel } from '../systeme/modeles/user.modele';
+import { NotificationService } from '../systeme/services/notification.service';
+import { AuthService } from '../systeme/services/auth.service';
 
 @Component({
     selector: 'app-inscription',
@@ -47,7 +48,7 @@ export class InscriptionComponent implements OnInit {
 	 */
 	save(): void {
 		if (this.userForm.valid) {
-			this.authService.authUser(this.userForm.value);
+			this.authService.authUser(this.userForm.value as UserModel);
 			//this.dialogRef.close();
 		} else {
 			this.notService.openSnackBar('formulaire non valide', 'inscription');

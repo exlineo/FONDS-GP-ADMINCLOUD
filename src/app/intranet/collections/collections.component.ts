@@ -1,9 +1,9 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { TokenService } from 'src/app/extranet/systeme/services/token.service';
 import { UtilsService } from '../systeme/library/utils.service';
 import { CollectionCloudI } from '../systeme/modeles/Types';
 import { CloudGetService } from '../systeme/services/cloud-get.service';
 import { NotificationService } from '../../extranet/systeme/services/notification.service';
+import { TokenService } from '../../extranet/systeme/services/token.service';
 
 @Component({
     selector: 'app-collections',
@@ -15,8 +15,8 @@ import { NotificationService } from '../../extranet/systeme/services/notificatio
 export class CollectionsComponent implements OnInit {
 
 	collectionListe: Array<CollectionCloudI> = []; // List of all collections
-	idCollection:number | string; // Selected collection
-	idNotice:number | string; // Selected notice
+	idCollection!:number | string; // Selected collection
+	idNotice!:number | string; // Selected notice
 
 	detailsCollec: boolean = false; // Udate a collection data
 	afficheEnlever: boolean = false;
@@ -43,17 +43,17 @@ export class CollectionsComponent implements OnInit {
 	 * Display selected collection
 	 * @param id Id of the collection to show
 	 */
-	colClick(id): void {
+	colClick(id:string | number): void {
     console.log("Collection cliquée", id);
 		this.idCollection = id;
-    this.get.collection = this.get.collections.find(c => c.idcollection = id);
+    this.get.collection = this.get.collections.find(c => c.idcollection = id)!;
     this.get.getNoticesByCollec(this.get.collection.notices);
 	}
 	/**
 	 *
 	 * @param id Afficher la fenêtre de validation pour l'enlèvement d'une notice dans une collection
 	 */
-	noticeOnEnlever(id){
+	noticeOnEnlever(id:string | number){
 		console.log("Notice à enlever", id);
 		this.idNotice = id;
 		this.afficheEnlever = true;

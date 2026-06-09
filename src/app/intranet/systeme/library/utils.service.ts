@@ -20,7 +20,7 @@ export class UtilsService {
    * Connaître le type d'un objet
    * @param value Valeur dont on veut connaître le type
    */
-  typeOf(value) {
+  typeOf(value:any) {
     if(Array.isArray(value)){
       return 'array';
     }
@@ -102,7 +102,7 @@ export class UtilsService {
 	 * Jouer une vidéo ou un audio
 	 * @param ev Evéneùent déclenché
 	 */
-	play(ev){
+	play(ev:any){
     if(ev.currentTarget.previousElementSibling){
       let el = ev.currentTarget.previousElementSibling;
       if( el.tagName.indexOf('VIDEO') != -1 || el.tagName.indexOf('AUDIO') != -1 ) el.play();
@@ -112,10 +112,13 @@ export class UtilsService {
 	 * Mettre en pause un média
 	 * @param ev Evéneùent déclenché
 	 */
-	pause(ev){
+	pause(ev:any){
     if(ev.currentTarget.previousElementSibling){
 	  	let el = ev.currentTarget.previousElementSibling;
 		  if( el.tagName.indexOf('VIDEO') != -1 || el.tagName.indexOf('AUDIO') != -1 ) el.pause();
     }
 	}
+  alerte(msg:string){
+    alert(msg);
+  }
 }

@@ -9,7 +9,7 @@ import { CloudEditService } from './cloud-edit.service';
 export class CloudGetService {
 
   config: {s3:string, schemas:any} = {s3:'', schemas:{}};
-  api:string;
+  api!:string;
   prefixs: Array<PrefixCloudI> = []; // List of prefixes loaded fron configuration
   // Collections
   collections: Array<CollectionCloudI> = [];
@@ -19,8 +19,8 @@ export class CloudGetService {
   notice: NoticeCloudI = <NoticeCloudI>{};
   // Scanned folders
   scannedFolders: Array<string> = []; // List of folder in S3 bucket
-  scannedData: Array<any>; // List of data inside the documents in the S3 bucket
-  scannedCollection:CollectionCloudI; // Enregistrer les données de collection après un scan
+  scannedData!: Array<any>; // List of data inside the documents in the S3 bucket
+  scannedCollection!:CollectionCloudI; // Enregistrer les données de collection après un scan
 
   load: boolean = false; // Afficher un spinner lorsque les données sont en train d'être scannées
   fakeId:string = '';
@@ -43,7 +43,7 @@ export class CloudGetService {
       this.api = conf.API;
       this.set.api = this.api;
       this.http.get(this.api + '/config').subscribe( (params:any) => {
-        params.forEach( p => {
+        params.forEach( (p:any) => {
           console.log(p, p.idconfig);
           p.idconfig == "s3" ? this.config.s3 = p.url : this.config.schemas = p;
         });
@@ -159,7 +159,7 @@ export class CloudGetService {
       } else{
         series.push(n.nema.series);
       };
-      series.forEach(s => this.scannedCollection.series.add(s.trim()));
+      series.forEach((s:any) => this.scannedCollection.series.add(s.trim()));
       // series.forEach(s => this.scannedCollection.series.add(s.replace(/\s/g, '')));
     };
     // Add notices ids to collection list of notices

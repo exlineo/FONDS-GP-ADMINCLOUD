@@ -1,8 +1,8 @@
 import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatBottomSheetRef, MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 import { NotificationService } from '../../../extranet/systeme/services/notification.service';
-import { MediaService } from "src/app/intranet/systeme/services/media.service";
-import { MediaModel } from "src/app/intranet/systeme/modeles/media.modele";
+import { MediaModel } from '../../systeme/modeles/media.modele';
+import { MediaService } from '../../systeme/services/media.service';
 
 @Component({
     selector: 'app-option-pop-in',
@@ -12,9 +12,12 @@ import { MediaModel } from "src/app/intranet/systeme/modeles/media.modele";
     standalone: false
 })
 export class OptionPopInComponent {
-	constructor(private bottomSheetRef: MatBottomSheetRef<OptionPopInComponent>, private notificationService: NotificationService, @Inject(MAT_BOTTOM_SHEET_DATA) public data: any, private mediaService: MediaService) { }
+	constructor(private bottomSheetRef: MatBottomSheetRef<OptionPopInComponent>,
+		private notificationService: NotificationService,
+		@Inject(MAT_BOTTOM_SHEET_DATA) public data: any,
+		private mediaService: MediaService) { }
 
-	mediaSelected: MediaModel;
+	mediaSelected!: MediaModel;
 
 	/**
 	 * @method openLink() - Desactive le pop in apres choix de l'utilisateur

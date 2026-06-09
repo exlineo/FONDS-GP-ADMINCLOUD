@@ -3,11 +3,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
-import { environment } from 'src/environments/environment';
 import { NotificationService } from "../../systeme/services/notification.service";
-
-import { UserModel } from "src/app/extranet/systeme/modeles/user.modele";
 import { TokenService } from './token.service';
+import { UserModel } from '../modeles/user.modele';
 
 @Injectable({
   providedIn: 'root'
@@ -15,11 +13,11 @@ import { TokenService } from './token.service';
 export class AuthService {
 
   auth: boolean = false;
-  userAuth: UserModel;
+  userAuth!: UserModel;
 
   constructor(private http: HttpClient, private router: Router, private notService: NotificationService, public tokenServ: TokenService) {
-    if (eval(sessionStorage.getItem('auth'))) {
-      this.auth = eval(sessionStorage.getItem('auth'));
+    if (sessionStorage.getItem('auth')) {
+      this.auth = eval(sessionStorage.getItem('auth')!);
     };
   }
 
@@ -31,9 +29,9 @@ export class AuthService {
   authUser(u: UserModel): void {
     this.http.get('assets/serveur/' + u.compte + '/' + u.mdp + '.json').subscribe(
       {
-        next:retour => {
+        next:(retour:any) => {
           if (retour['status'] == '401' || !retour['compte']) {
-            this.tokenServ.token = null;
+            this.tokenServ.token = undefined;
             console.log("Echec de la connexion");
           } else {
             this.tokenServ.token = retour['token'];
@@ -54,7 +52,7 @@ export class AuthService {
   authLocalUser(u: UserModel) {
       this.http.get(`assets/serveur/${u.compte}@${u.mdp}.json`).subscribe(
         {
-          next: (user) => {
+          next: (user:any) => {
             this.tokenServ.token = user['token'];
             this.userAuth = user;
             if (this.userAuth.statut) this.tokenServ.statut = this.userAuth.statut;
@@ -73,15 +71,15 @@ export class AuthService {
    */
   deconnexion() {
     this.auth = false;
-    this.tokenServ.token = null;
+    this.tokenServ.token = undefined;
     this.tokenServ.statut = 0;
     this.router.navigateByUrl('/');
-    sessionStorage.setItem('auth', null);
+    sessionStorage.setItem('auth', 'null');
   }
   /**
    * Connecter un utilisateur
    */
-  connexion(token) {
+  connexion(token:string | null) {
     sessionStorage.setItem('auth', 'true');
     this.auth = true;
     console.log("Auth", this.auth);

@@ -1,7 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { AuthService } from 'src/app/extranet/systeme/services/auth.service';
-
-import { environment } from 'src/environments/environment';
+import { AuthService } from '../../../extranet/systeme/services/auth.service';
+import { environment } from '../../../../environments/environment';
 
 @Component({
     selector: 'app-parametres',

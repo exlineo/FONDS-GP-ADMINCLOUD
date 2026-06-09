@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 })
 export class CloudEditService {
 
-  api:string; // API to call for read / write
+  api!:string; // API to call for read / write
 
   constructor(private http: HttpClient) { }
 

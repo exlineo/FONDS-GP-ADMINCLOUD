@@ -1,27 +1,27 @@
 <section>
   <mat-icon (click)="fermer.emit(false)">close</mat-icon>
   <header>
-    <h1>{{ get.notice['dublincore'].title }}</h1>
+    <h1>{{ get.notice['dc'].title }}</h1>
     <!-- Afficher une image -->
-    @if (get.notice['dublincore'].format && get.notice['dublincore'].format.indexOf('image') != -1) {
+    @if (get.notice['dc'].format && get.notice['dc'].format.indexOf('image') != -1) {
       <p>
         <img [src]="get.notice['media'].url">
       </p>
     }
-    @if (get.notice['dublincore'].format && get.notice['dublincore'].format.indexOf('video') != -1) {
+    @if (get.notice['dc'].format && get.notice['dc'].format.indexOf('video') != -1) {
       <p class="media">
         <video controls>
-          <source [src]="get.notice['media'].url" [type]="get.notice['dublincore'].format">
+          <source [src]="get.notice['media'].url" [type]="get.notice['dc'].format">
         </video>
       </p>
     }
 
-    @if (get.notice['dublincore'].format && get.notice['dublincore'].format.indexOf('audio') != -1) {
+    @if (get.notice['dc'].format && get.notice['dc'].format.indexOf('audio') != -1) {
       <p class="media">
-        <source [src]="get.notice['media'].url" [type]="get.notice['dublincore'].format">
+        <source [src]="get.notice['media'].url" [type]="get.notice['dc'].format">
       </p>
     }
-    @if (get.notice['dublincore'].format && get.notice['dublincore'].format.indexOf('application') != -1) {
+    @if (get.notice['dc'].format && get.notice['dc'].format.indexOf('application') != -1) {
       <p>
         <iframe [src]="dom.bypassSecurityTrustResourceUrl(get.notice['media'].url)"></iframe>
       </p>
