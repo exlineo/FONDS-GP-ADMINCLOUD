@@ -1,18 +1,15 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { CloudGetService } from '../../systeme/services/cloud-get.service';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { CloudGetApiService } from '../../systeme/services/cloud-get-api.service';
 
 @Component({
     selector: 'app-interface',
     templateUrl: './interface.component.html',
     styleUrls: ['./interface.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.Default,
     standalone: false
 })
-export class InterfaceComponent implements OnInit {
+export class InterfaceComponent {
 
-	constructor(public get:CloudGetService) { }
-
-	ngOnInit() {
-	}
+	get = inject(CloudGetApiService);
 
 }

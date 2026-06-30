@@ -89,14 +89,19 @@ export class UtilsService {
 			n.dc.coverage ? bg = n.dc.coverage : bg = 'assets/img/pictos/picto_media.png';
 		}else if(type && type.indexOf('application') != -1){
 			bg = 'assets/img/pictos/picto_docs.png';
-		}else{
+		}else if(n.media?.url){
+			bg = n.media.url;
+		}else if(n.media?.file && n.nema?.set_name){
 			bg = `${adr}${n.nema.set_name}/${n.media.file}`;
+		}else{
+			bg = 'assets/img/pictos/picto_docs.png';
 		};
 		return `url("${bg}")`;
     // return bg;
 	}
   setNoticeUrl(adr:string, n:NoticeCloudI){
-    return `${adr}${n.nema.set_name}/${n.media.file}`;
+    if(n.media?.url) return n.media.url;
+    return `${adr}${n.nema?.set_name ?? ''}/${n.media?.file ?? ''}`;
   }
 	/**
 	 * Jouer une vidéo ou un audio

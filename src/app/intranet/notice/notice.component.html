@@ -1,30 +1,31 @@
 <section>
   <mat-icon (click)="fermer.emit(false)">close</mat-icon>
   <header>
+    @if(get.notice){
     <h1>{{ get.notice['dc'].title }}</h1>
     <!-- Afficher une image -->
     @if (get.notice['dc'].format && get.notice['dc'].format.indexOf('image') != -1) {
-      <p>
-        <img [src]="get.notice['media'].url">
-      </p>
+    <p>
+      <img [src]="get.notice['media'].url">
+    </p>
     }
     @if (get.notice['dc'].format && get.notice['dc'].format.indexOf('video') != -1) {
-      <p class="media">
-        <video controls>
-          <source [src]="get.notice['media'].url" [type]="get.notice['dc'].format">
-        </video>
-      </p>
+    <p class="media">
+      <video controls>
+        <source [src]="get.notice['media'].url" [type]="get.notice['dc'].format">
+      </video>
+    </p>
     }
 
     @if (get.notice['dc'].format && get.notice['dc'].format.indexOf('audio') != -1) {
-      <p class="media">
-        <source [src]="get.notice['media'].url" [type]="get.notice['dc'].format">
-      </p>
+    <p class="media">
+      <source [src]="get.notice['media'].url" [type]="get.notice['dc'].format">
+    </p>
     }
     @if (get.notice['dc'].format && get.notice['dc'].format.indexOf('application') != -1) {
-      <p>
-        <iframe [src]="dom.bypassSecurityTrustResourceUrl(get.notice['media'].url)"></iframe>
-      </p>
+    <p>
+      <iframe [src]="dom.bypassSecurityTrustResourceUrl(get.notice['media'].url)"></iframe>
+    </p>
     }
     <!-- <ul *ngIf="get.notice['nemateria'].sequences.time_code.length > 0">
     <li *ngFor="let s of get.notice['nemateria'].sequences.time_code; let i=index">
@@ -32,61 +33,61 @@
       <p>{{ get.notice['nemateria'].sequences.mots_cles_sequences.toString() }}</p>
     </li>
   </ul> -->
-
-</header>
-@if (!update) {
+    }
+  </header>
+  @if (!update) {
   <article>
     <ul>
       <!-- tri dans le premier niveau de données -->
       @for (n of get.notice | keyvalue; track n) {
-        <li>
-          @if (utils.typeOf(n.value) !== 'object') {
+      <li>
+        @if (utils.typeOf(n.value) !== 'object') {
+        <span>
+          <strong>{{ n.key }}</strong> : {{ n.value }}
+          <!-- <strong>{{ n.key }} </strong> : <input [(ngModel)]="n.value" [name]="n.key" [disabled]="active === 1 ? false : true"> -->
+        </span>
+        } @else {
+        <strong>{{ n.key }}</strong>
+        <ul>
+          <!-- Tri dans le deuxième niveau de données -->
+          @for (m of n.value | keyvalue; track m) {
+          <li>
+            @if (utils.typeOf(m.value) !== 'object') {
             <span>
-              <strong>{{ n.key }}</strong> : {{ n.value }}
-              <!-- <strong>{{ n.key }} </strong> : <input [(ngModel)]="n.value" [name]="n.key" [disabled]="active === 1 ? false : true"> -->
+              <strong>{{ m.key }}</strong> : {{ m.value }}
             </span>
-          } @else {
-            <strong>{{ n.key }}</strong>
+            } @else {
+            <strong>{{ m.key }}</strong>
             <ul>
               <!-- Tri dans le deuxième niveau de données -->
-              @for (m of n.value | keyvalue; track m) {
-                <li>
-                  @if (utils.typeOf(m.value) !== 'object') {
-                    <span>
-                      <strong>{{ m.key }}</strong> : {{ m.value }}
-                    </span>
-                  } @else {
-                    <strong>{{ m.key }}</strong>
-                    <ul>
-                      <!-- Tri dans le deuxième niveau de données -->
-                      @for (l of m.value | keyvalue; track l) {
-                        <li>
-                          @if (utils.typeOf(l.value) !== 'object') {
-                            <span>
-                              <strong>{{ l.key }}</strong> : {{ l.value }}
-                            </span>
-                          } @else {
-                            <strong>{{ l.key }}</strong>
-                            <ul>
-                              <!-- Tri dans le troisième niveau de données -->
-                              @for (k of l.value | keyvalue; track k) {
-                                <li>
-                                  <strong>{{ k.key }}</strong> : {{ k.value }}
-                                </li>
-                              }
-                            </ul>
-                          }
-                        </li>
-                      }
-                    </ul>
+              @for (l of m.value | keyvalue; track l) {
+              <li>
+                @if (utils.typeOf(l.value) !== 'object') {
+                <span>
+                  <strong>{{ l.key }}</strong> : {{ l.value }}
+                </span>
+                } @else {
+                <strong>{{ l.key }}</strong>
+                <ul>
+                  <!-- Tri dans le troisième niveau de données -->
+                  @for (k of l.value | keyvalue; track k) {
+                  <li>
+                    <strong>{{ k.key }}</strong> : {{ k.value }}
+                  </li>
                   }
-                </li>
+                </ul>
+                }
+              </li>
               }
             </ul>
+            }
+          </li>
           }
-        </li>
+        </ul>
+        }
+      </li>
       }
     </ul>
   </article>
-}
+  }
 </section>

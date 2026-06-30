@@ -1,22 +1,21 @@
 import { NemaSerieModel } from "./documents-model";
 /** Describe Collections */
 export interface CollectionCloudI {
-  idcollection?: any;
-  title: string;
+  id?:number;
+  titre: string;
   alias: string;
   setname: string;
   description: string;
-  typecollection: string;
-  creator: string;
-  funds?: string;
-  languages?: any; // Set<string> puis Array<string>
-  timecode?: string | number;
+  type: string;
+  createur: string;
+  fonds?: string;
+  langue?: string; // Set<string> puis Array<string>
   publisher?: string;
-  notices: any; // Set<string> puis Array<string>
-  series: any; // Set<string> puis Array<string>
-  selected?: boolean;
+  notices: Array<any>; // IDs ou objets NoticeCloudI selon le contexte
+  series: Array<string>; // Set<string> puis Array<string>
   draft: boolean;
   lang?:string;
+  date?:number;
 }
 /** Describe notices */
 export interface NoticeCloudI {
@@ -37,15 +36,19 @@ export interface PrefixCloudI {
 }
 /** Instatiante new Collection */
 export class CollectionCloud implements CollectionCloudI {
-  idcollection = '';
-  title = '';
+  id?: number;
+  titre = '';
   alias = '';
   setname = '';
   description = '';
-  typecollection = 'images';
-  creator = '';
-  languages = new Set() as Set<string>;
-  notices = new Set() as Set<string>;
-  series = new Set() as Set<string>;
+  type = 'images';
+  createur = '';
+  fonds?: string;
+  langue?: string;
+  publisher?: string;
+  notices: Array<any> = [];
+  series: Array<string> = [];
   draft = true;
+  lang?: string;
+  date?: number;
 }

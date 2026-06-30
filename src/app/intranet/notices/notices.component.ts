@@ -6,6 +6,7 @@ import { FiltreNoticesPipe } from '../systeme/pipes/filtre-notices.pipe';
 import { CloudGetService } from '../systeme/services/cloud-get.service';
 import { NoticeCloudI } from '../systeme/modeles/Types';
 import { TokenService } from '../../extranet/systeme/services/token.service';
+import { CloudGetApiService } from '../systeme/services/cloud-get-api.service';
 
 @Component({
     selector: 'app-notices',
@@ -31,7 +32,7 @@ export class NoticesComponent implements OnInit {
 	afficheDetailNotice:boolean = false; // Afficher le composant notice lors du clic sur un oeil (dans une notice)
 	afficheDetailCollec:boolean = false; // Afficher le composant notice lors du clic sur un oeil (dans une notice)
 
-	constructor(public get:CloudGetService,
+	constructor(public get:CloudGetApiService,
 		public utils:UtilsService,
 		private noticesPipe:FiltreNoticesPipe,
 		public tokenServ:TokenService) { }

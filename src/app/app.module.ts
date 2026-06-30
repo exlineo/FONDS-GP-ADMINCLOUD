@@ -12,10 +12,6 @@ import { ConnexionComponent } from './extranet/connexion/connexion.component';
 import { Erreur404Component } from './extranet/erreur/erreur404.component';
 import { InscriptionComponent } from './extranet/inscription/inscription.component';
 
-import { AuthService } from "./extranet/systeme/services/auth.service";
-import { TokenService } from './extranet/systeme/services/token.service';
-import { NotificationService } from "./extranet/systeme/services/notification.service";
-
 import { SecuriteIntercepteur } from './extranet/systeme/services/securite.intercepteur';
 import { ExtranetComponent } from './extranet/extranet.component';
 import { ActualitesComponent } from './extranet/actualites/actualites.component';
@@ -35,9 +31,6 @@ import { AdminIntercepteur } from './extranet/systeme/services/admin.intercepteu
         MaterialModule,
         FormsModule,
         ReactiveFormsModule], providers: [
-        AuthService,
-        TokenService,
-        NotificationService,
         { provide: HTTP_INTERCEPTORS, useClass: AdminIntercepteur, multi: true },
         { provide: HTTP_INTERCEPTORS, useClass: SecuriteIntercepteur, multi: true },
         provideHttpClient(withXhr(), withInterceptorsFromDi())

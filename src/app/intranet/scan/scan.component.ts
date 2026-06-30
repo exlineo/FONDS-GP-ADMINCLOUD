@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CloudGetService } from '../systeme/services/cloud-get.service';
 import { TokenService } from '../../extranet/systeme/services/token.service';
+import { CloudGetApiService } from '../systeme/services/cloud-get-api.service';
 
 @Component({
     selector: 'app-scan',
@@ -14,7 +15,7 @@ export class ScanComponent implements OnInit {
   dir!:string; // Dossier en cours de scan
   idcollection:number = -1;
 
-  constructor(public get:CloudGetService, public token:TokenService) { }
+  constructor(public get:CloudGetApiService, public token:TokenService) { }
 
   ngOnInit(): void {
     // this.cloud.getFolders();
@@ -25,8 +26,8 @@ export class ScanComponent implements OnInit {
     this.get.scanFolder(dir);
   }
   setIdCollection(e:any){
-    if(e.target.value != -1){
-      this.get.collection.idcollection = e.target.value;
+    if(e.target.value != -1 && this.get.collection){
+      this.get.collection.id = e.target.value;
     }
   }
   /** Créer une nouvelle collection ou en mettre une à jour */

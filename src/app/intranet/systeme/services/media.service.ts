@@ -2,7 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-import { MediaModel } from "../modeles/media.modele";
+import { MediaModel } from '../modeles/media.modele';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({
 	providedIn: 'root'
@@ -10,7 +11,7 @@ import { MediaModel } from "../modeles/media.modele";
 export class MediaService {
 
 	initMedias: MediaModel[];
-	dataStorage: string = 'http://localhost:8080/api/';
+	dataStorage: string = environment.apiUrl;
 
 	constructor(private http: HttpClient) {
 		this.initMedias = [];
@@ -21,8 +22,11 @@ export class MediaService {
 	 * @method createMedia() - Retourne un obs. d'un create de media
 	 * @returns {Observable}
 	 */
-	createMedia(media: MediaModel): Observable<MediaModel[]> {
-		return this.http.post<MediaModel[]>(this.dataStorage + 'medias/', media);
+	createMedia(media: MediaModel): Observable<any> {
+		const formData = new FormData();
+		formData.append('file', (media as any).file ?? media as any);
+		formData.append('prefix', (media as any).prefix ?? 'default');
+		return this.http.post(this.dataStorage + '/media', formData);
 	}
 
 	/**
@@ -30,23 +34,23 @@ export class MediaService {
 	 * @returns {Observable}
 	 */
 	readMedia(idMedia: number): Observable<MediaModel[]> {
-		return this.http.get<MediaModel[]>(this.dataStorage + 'medias/' + idMedia);
+		return this.http.get<MediaModel[]>(this.dataStorage + '/media/' + idMedia);
 	}
 
 	/**
 	 * @method createMedia() - Retourne un obs. d'un update de media
 	 * @returns {Observable}
 	 */
-	updateMedia(media: MediaModel): Observable<MediaModel[]> {
-		return this.http.put<MediaModel[]>(this.dataStorage + 'medias/' + media._id, media);
+	updateMedia(media: MediaModel): Observable<any> {
+		return this.http.put(this.dataStorage + '/media/' + media._id, media);
 	}
 
 	/**
 	 * @method createMedia() - Retourne un obs. d'un delete de media
 	 * @returns {Observable}
 	 */
-	deleteMedia(media: MediaModel): Observable<MediaModel[]> {
-		return this.http.delete<MediaModel[]>(this.dataStorage + 'medias/' + media._id);
+	deleteMedia(media: MediaModel): Observable<any> {
+		return this.http.delete(this.dataStorage + '/media/' + media._id);
 	}
 
 	/**
@@ -54,10 +58,8 @@ export class MediaService {
 	 * @returns {Observable}
 	 */
 	readAllMedia(): Observable<MediaModel[]> {
-		return this.http.get<MediaModel[]>(this.dataStorage + 'medias/');
+		return this.http.get<MediaModel[]>(this.dataStorage + '/media');
 	}
-
-
 
 	/**
 	 * @method loadAllMedias() - Enregistre la liste des médias dans une variables
@@ -65,7 +67,7 @@ export class MediaService {
 	loadAllMedias(): void {
 		this.readAllMedia().subscribe(data => {
 			this.initMedias = data;
-		})
+		});
 	}
 
 	/**
@@ -73,78 +75,5 @@ export class MediaService {
 	 * @returns {Observable}
 	 */
 	testCrudMedia() {
-
-		/*
-		//read
-		let testMedia: MediaModel;
-		this.readMedia(1).subscribe(
-			data => {
-				testMedia = data[0];
-				console.log(testMedia);
-			}
-		);
-		*/
-
-		/*
-		//update
-		let testMedia: MediaModel;
-		this.readMedia(1).subscribe(
-			data => {
-				testMedia = data[0];
-				console.log(testMedia);
-				testMedia.name += ' test';
-				this.updateMedia(testMedia).subscribe(
-					() => {
-						this.readMedia(1).subscribe(
-							data => {
-								testMedia = data[0];
-								console.log(testMedia);
-							}
-						);
-					}
-				);
-			}
-		);
-		*/
-
-		//create
-		/*
-		this.readAllMedia().subscribe(
-			data => {
-				console.log(data);
-				let mediaTest = data[0];
-				mediaTest.id = data.length;
-				this.createMedia(mediaTest).subscribe(
-					() => {
-						this.readAllMedia().subscribe(
-							data => {
-								console.log(data);
-							}
-						);
-					}
-				)
-			}
-		)
-		*/
-
-		//delete
-		/*
-		this.readAllMedia().subscribe(
-			data => {
-				console.log(data);
-				let idTest = data.length-1;
-				let mediaTest = data[idTest];
-				this.deleteMedia(mediaTest).subscribe(
-					() => {
-						this.readAllMedia().subscribe(
-							data => {
-								console.log(data);
-							}
-						)
-					}
-				);
-			}
-		)
-		*/
 	}
 }

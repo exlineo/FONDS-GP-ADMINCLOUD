@@ -8,8 +8,8 @@
     </header>
     <ul>
       @for (collection of get.collections; track collection; let i = $index) {
-        <li (click)="colClick(collection.idcollection) ">
-          {{collection.title}} ({{ collection.funds }})
+        <li (click)="colClick(collection.id!) ">
+          {{collection.titre}} ({{ collection.fonds }})
         </li>
       }
     </ul>
@@ -24,9 +24,9 @@
       }
       <h2>{{ l.t['COLLECTION_DESCR'] }}</h2>
     </header>
-    @if (idCollection) {
+    @if (idCollection && get.collection) {
       <article>
-        <h3>{{ get.collection.title }} (@if (get.collection.draft) {
+        <h3>{{ get.collection.titre }} (@if (get.collection.draft) {
           <span>{{ l.t['PUBLIE'] }}</span>
           }@if (!get.collection.draft) {
           <span>{{ l.t['DEPUBLIE'] }}</span>
@@ -48,12 +48,12 @@
       </ul>
     </article>
   }
-  @if (get.collection.series && idCollection) {
+  @if (get.collection?.series && idCollection) {
     <article>
       <!-- <mat-icon matTooltip="Ajouter une série à la collection">playlist_add</mat-icon> -->
       <h3>{{ l.t['COLLECTION_SERIES'] }}</h3>
       <ul class="series">
-        @for (serie of get.collection.series; track serie; let i = $index) {
+        @for (serie of get.collection.series; track serie) {
           <li>
             {{ serie }}
           </li>
@@ -64,19 +64,20 @@
 </section>
 <aside>
   <section class="selection">
-    @if (idCollection) {
+    @if (idCollection && get.collection?.notices) {
       <ul class="notice-liste">
-        @for (n of get.notices | slice:pagine.d:pagine.d+pagine.e; track n; let i = $index) {
+        @for (n of get.collection.notices | slice:pagine.d:pagine.d+pagine.e; track n; let i = $index) {
           <li class="notice">
-            <div [style.backgroundImage]="utils.setNoticeBg(get.config.s3, n)">
-              @if (n.dc['format'] && n.dc['format'].indexOf('video')!=-1) {
-                <video [poster]="n.dc['coverage']">
-                  <source [src]="n.media.url" [type]="n.dc['format']">
+            <!-- <div [style.backgroundImage]="utils.setNoticeBg(get.config.stockage, n)"> -->
+              <div [style.background-image]="'url(' + n.metadonnees.media.url + ')'">
+              @if (n.metadonnees.dc['format'] && n.metadonnees.dc['format'].indexOf('video')!=-1) {
+                <video [poster]="n.metadonnees.dc['coverage']">
+                  <source [src]="n.metadonnees.media.url" [type]="n.metadonnees.dc['format']">
                 </video>
               }
-              @if (n.dc['format'] && n.dc['format'].indexOf('audio')!=-1) {
+              @if (n.metadonnees.dc['format'] && n.metadonnees.dc['format'].indexOf('audio')!=-1) {
                 <audio>
-                  <source [src]="utils.setNoticeUrl(get.config.s3, n)" [type]="n.dc['format']">
+                  <source [src]="utils.setNoticeUrl(get.config.stockage, n)" [type]="n.metadonnees.dc['format']">
                 </audio>
               }
               <div (mouseenter)="utils.play($event)" (mouseleave)="utils.pause($event)">
@@ -89,8 +90,8 @@
             </div>
             @if (idCollection) {
               <div>
-                <h3>{{n.dc.title}}</h3>
-                <p>{{n.dc.description}}</p>
+                <h3>{{n.metadonnees.dc.title}}</h3>
+                <p>{{n.metadonnees.dc.description}}</p>
               </div>
             }
           </li>

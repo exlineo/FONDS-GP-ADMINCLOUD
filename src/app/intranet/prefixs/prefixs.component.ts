@@ -4,6 +4,7 @@ import { UtilsService } from '../systeme/library/utils.service';
 import { PrefixCloudI } from '../systeme/modeles/Types';
 import { TokenService } from '../../extranet/systeme/services/token.service';
 import { NotificationService } from '../../extranet/systeme/services/notification.service';
+import { CloudGetApiService } from '../systeme/services/cloud-get-api.service';
 
 @Component({
     selector: 'app-prefixs',
@@ -20,7 +21,7 @@ export class PrefixsComponent {
 
   constructor(
     public tokenServ:TokenService,
-    public get:CloudGetService,
+    public get:CloudGetApiService,
     public utils:UtilsService,
     public l:NotificationService) { }
     /**

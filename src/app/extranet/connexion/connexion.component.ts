@@ -13,15 +13,15 @@ import { NotificationService } from '../systeme/services/notification.service';
 import { InscriptionComponent } from '../inscription/inscription.component';
 
 @Component({
-    selector: 'app-connexion',
-    templateUrl: './connexion.component.html',
-    styleUrls: ['./connexion.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+	selector: 'app-connexion',
+	templateUrl: './connexion.component.html',
+	styleUrls: ['./connexion.component.css'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class ConnexionComponent implements OnInit {
 
-	con:UserModel=<UserModel>{};
+	con: UserModel = <UserModel>{};
 
 	constructor(
 		// private router: Router,
@@ -31,26 +31,26 @@ export class ConnexionComponent implements OnInit {
 	) { }
 
 	ngOnInit() {
-    this.l.getLangue(this.l.langage);
-  }
+		this.l.getLangue(this.l.langage);
+	}
 
 	/**
 	 * @method authentifier() - Envois une requête de connexion via authService
 	 */
 	authentifier(): void {
 		// if(this.con.compte && this.con.mdp) this.authService.authUser(this.con);
-    if(this.con.compte && this.con.mdp) this.authService.authLocalUser(this.con);
+		if (this.con.compte && this.con.mdp) this.authService.authLocalUser(this.con);
 	}
 
 	/**
 	 * @method openDialog() - ouvre une pop in d'inscription
 	 * @param event l'event du lien à prevent
 	 */
-	openDialog(event:any): void {
+	openDialog(event: any): void {
 		event.preventDefault();
 		const dialogRef = this.dialog.open(InscriptionComponent, {
 			width: '550px',
-			data: { }
+			data: {}
 		});
 
 		dialogRef.afterClosed().subscribe(result => {
