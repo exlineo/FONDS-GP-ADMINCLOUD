@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/app/intranet/collections/collections.component.css"],
-  "sourcesContent": ["section.screen section header>div {\r\n    float: right;\r\n}\r\n\r\nsection.screen>section {\r\n    flex-grow: 3;\r\n    min-width: 30%;\r\n}\r\n\r\naside:nth-child(3) {\r\n    flex-grow: 4;\r\n    min-width: 40%;\r\n    background-color: rgba(255, 213, 0, 0.5);\r\n    padding:0;\r\n}\r\n\r\naside:nth-child(3) .notice {\r\n    width: 50%;\r\n}\r\naside:nth-child(3) ul, aside:nth-child(3) section {\r\n    padding:0;\r\n    margin:0;\r\n}\r\n"],
-  "mappings": ";AAAA,OAAO,CAAC,OAAO,QAAQ,OAAM,EAAC;AAC1B,SAAO;AACX;AAEA,OAAO,CAJC,OAIM,EAAC;AACX,aAAW;AACX,aAAW;AACf;AAEA,KAAK;AACD,aAAW;AACX,aAAW;AACX,oBAAkB,KAAK,GAAG,EAAE,GAAG,EAAE,CAAC,EAAE;AACpC,WAAQ;AACZ;AAEA,KAAK,cAAc,CAAC;AAChB,SAAO;AACX;AACA,KAAK,cAAc;AAAI,KAAK,cAAc;AACtC,WAAQ;AACR,UAAO;AACX;",
-  "names": []
-}

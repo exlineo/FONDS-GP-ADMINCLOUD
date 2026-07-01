@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/app/intranet/notice/notice.component.css"],
-  "sourcesContent": ["section {\r\n    padding: 10px 20px;\r\n    flex-flow: row wrap;\r\n}\r\n\r\nsection header,\r\nsection article {\r\n    width: 100%;\r\n}\r\n\r\nsection header {\r\n    display: flex;\r\n}\r\n\r\nsection header>* {\r\n    margin: auto;\r\n}\r\n\r\nsection header p {\r\n    width: 100%;\r\n}\r\n\r\nh1 {\r\n    width: 100%;\r\n    padding: 10px;\r\n    text-align: center;\r\n}\r\n\r\nvideo,\r\naudio {\r\n    max-width: 100%;\r\n}\r\n\r\niframe {\r\n    width: 100%;\r\n    min-height: 500px;\r\n}"],
-  "mappings": ";AAAA;AACI,WAAS,KAAK;AACd,aAAW,IAAI;AACnB;AAEA,QAAQ;AACR,QAAQ;AACJ,SAAO;AACX;AAEA,QAAQ;AACJ,WAAS;AACb;AAEA,QAAQ,OAAM,EAAC;AACX,UAAQ;AACZ;AAEA,QAAQ,OAAO;AACX,SAAO;AACX;AAEA;AACI,SAAO;AACP,WAAS;AACT,cAAY;AAChB;AAEA;AACA;AACI,aAAW;AACf;AAEA;AACI,SAAO;AACP,cAAY;AAChB;",
-  "names": []
-}
