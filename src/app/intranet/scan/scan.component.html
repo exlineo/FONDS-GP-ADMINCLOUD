@@ -26,8 +26,18 @@
     @if (get.scannedData) {
     <article>
       <h3>Notices scannées</h3>
-      <!-- <div *ngFor="let doc of get.scannedData; let i=index"> -->
-      <!-- {{ doc | json }} -->
+
+      <!-- Bouton vers le mappage -->
+      @if (get.scannedData.length > 0) {
+      <div class="mapping-cta">
+        <button mat-raised-button color="accent" (click)="goToMapping()">
+          <mat-icon>auto_fix_high</mat-icon>
+          Voir le mappage des métadonnées
+        </button>
+        <span class="mapping-hint">Visualisez et validez les correspondances XMP → Nemateria</span>
+      </div>
+      }
+
       @for (doc of get.scannedData; track doc; let i = $index) {
       <mat-expansion-panel>
         <mat-expansion-panel-header>
@@ -57,7 +67,6 @@
         }
       </mat-expansion-panel>
       }
-      <!-- </div> -->
     </article>
     }
   </section>

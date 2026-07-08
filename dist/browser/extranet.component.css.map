@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/extranet/extranet.component.css"],
+  "sourcesContent": ["main{\r\n    display:flex;\r\n    flex-flow:row nowrap;\r\n    background-color:#FFD600;\r\n}\r\n\r\na{\r\n\tcolor:#FFF;\r\n}\r\n\r\na:hover{\r\n\ttext-decoration-style: double;\r\n\ttext-decoration-color: #FFD600;\r\n}"],
+  "mappings": ";AAAA;AACI,WAAQ;AACR,aAAU,IAAI;AACd,oBAAiB;AACrB;AAEA;AACC,SAAM;AACP;AAEA,CAAC;AACA,yBAAuB;AACvB,yBAAuB;AACxB;",
+  "names": []
+}

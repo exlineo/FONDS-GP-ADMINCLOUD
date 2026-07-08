@@ -18,6 +18,7 @@ import { CollectionsComponent } from './collections/collections.component';
 import { FiltrePipe, MediaUrlPipe } from './systeme/pipes/filtre.pipe';
 import { UtilsService } from './systeme/library/utils.service';
 import { FiltreNoticesPipe } from './systeme/pipes/filtre-notices.pipe';
+import { ProposalPendingCountPipe } from './systeme/pipes/proposal-pending-count.pipe';
 import { ParametresComponent } from './partage/parametres/parametres.component';
 import { NotificationService } from '../extranet/systeme/services/notification.service';
 import { ProfilComponent } from './partage/profil/profil.component';
@@ -25,6 +26,7 @@ import { CloudGetService } from './systeme/services/cloud-get.service';
 import { CloudEditService } from './systeme/services/cloud-edit.service';
 import { InterfaceComponent } from './partage/interface/interface.component';
 import { ScanComponent } from './scan/scan.component';
+import { MappingComponent } from './mapping/mapping.component';
 import { PrefixsComponent } from './prefixs/prefixs.component';
 import { SidenavComponent } from './partage/sidenav/sidenav.component';
 import { OptionPopInComponent } from './partage/option-pop-in/option-pop-in.component';
@@ -53,10 +55,12 @@ import { OptionPopInComponent } from './partage/option-pop-in/option-pop-in.comp
     CollectionsComponent,
     FiltrePipe,
     FiltreNoticesPipe,
+    ProposalPendingCountPipe,
     MediaUrlPipe,
     ParametresComponent,
     ProfilComponent,
     ScanComponent,
+    MappingComponent,
     PrefixsComponent,
   ]
 })

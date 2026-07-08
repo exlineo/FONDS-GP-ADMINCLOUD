@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/intranet/partage/interface/interface.component.css"],
+  "sourcesContent": ["main {\r\n    display: inline-flex;\r\n}\r\n\r\nsection:nth-child(1) {\r\n    width: 90px;\r\n    background-color: #304753;\r\n}\r\n\r\nsection:nth-child(2) {\r\n    width: calc(100% - 90px);\r\n    height: 100vh;\r\n    flex-flow: column nowrap;\r\n}\r\n\r\napp-sidenav {\r\n    position: relative;\r\n}"],
+  "mappings": ";AAAA;AACI,WAAS;AACb;AAEA,OAAO;AACH,SAAO;AACP,oBAAkB;AACtB;AAEA,OAAO;AACH,SAAO,KAAK,KAAK,EAAE;AACnB,UAAQ;AACR,aAAW,OAAO;AACtB;AAEA;AACI,YAAU;AACd;",
+  "names": []
+}

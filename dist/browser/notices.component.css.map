@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/intranet/notices/notices.component.css"],
+  "sourcesContent": ["section > section > ul{\r\n    padding:0;\r\n    margin:0;\r\n}\r\naside ul li{\r\n    list-style: none;\r\n    display:inline-block;\r\n    margin:5px;\r\n}\r\n\r\naside > section:nth-child(1){\r\n    background-color:#a3c6c2;\r\n}\r\naside > section:nth-child(2){\r\n    background-color:#13c7af;\r\n}"],
+  "mappings": ";AAAA,QAAQ,EAAE,QAAQ,EAAE;AAChB,WAAQ;AACR,UAAO;AACX;AACA,MAAM,GAAG;AACL,cAAY;AACZ,WAAQ;AACR,UAAO;AACX;AAEA,MAAM,EAAE,OAAO;AACX,oBAAiB;AACrB;AACA,MAAM,EAAE,OAAO;AACX,oBAAiB;AACrB;",
+  "names": []
+}
