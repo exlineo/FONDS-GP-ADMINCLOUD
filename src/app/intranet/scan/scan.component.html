@@ -29,13 +29,11 @@
 
       <!-- Bouton vers le mappage -->
       @if (get.scannedData.length > 0) {
-      <div class="mapping-cta">
         <button mat-raised-button color="accent" (click)="goToMapping()">
           <mat-icon>auto_fix_high</mat-icon>
           Voir le mappage des métadonnées
         </button>
-        <span class="mapping-hint">Visualisez et validez les correspondances XMP → Nemateria</span>
-      </div>
+        <span>Visualisez et validez les correspondances XMP → Nemateria</span>
       }
 
       @for (doc of get.scannedData; track doc; let i = $index) {

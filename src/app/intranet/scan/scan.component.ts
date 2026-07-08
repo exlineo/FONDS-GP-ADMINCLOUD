@@ -1,6 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
-import { CloudGetService } from '../systeme/services/cloud-get.service';
 import { TokenService } from '../../extranet/systeme/services/token.service';
 import { CloudGetApiService } from '../systeme/services/cloud-get-api.service';
 

@@ -1,268 +1,278 @@
-<section class="mapping-container">
-  <!-- En-tête -->
-  <header class="mapping-header">
-    <h2>Mappage des métadonnées</h2>
-    <p>Visualisez et validez les correspondances entre les métadonnées XMP extraites et les champs Nemateria cibles.</p>
+<section class="screen double">
+  <aside class="left-panel">
 
-    <!-- Étapes de progression -->
-    <div class="steps">
-      <span [class.active]="step === 'generate'" (click)="step = 'generate'">1. Générer</span>
-      <mat-icon>arrow_forward</mat-icon>
-      <span [class.active]="step === 'review'" (click)="step === 'review' || loadProposals(); step = 'review'">2. Réviser</span>
-      <mat-icon>arrow_forward</mat-icon>
-      <span [class.active]="step === 'apply'">3. Appliquer</span>
-    </div>
-  </header>
+    <header class="mapping-header">
+      <h2>Mappage des métadonnées</h2>
+      <p>Visualisez et validez les correspondances entre les métadonnées XMP extraites et les champs Nemateria cibles.
+      </p>
 
-  <!-- Feedback -->
-  @if (feedback) {
-  <div class="feedback" [class]="feedbackType">
-    <mat-icon>{{ feedbackType === 'success' ? 'check_circle' : 'error' }}</mat-icon>
-    <span>{{ feedback }}</span>
-  </div>
-  }
-
-  <!-- Spinner -->
-  @if (mapping.loading()) {
-  <div class="loading-overlay">
-    <mat-spinner diameter="40"></mat-spinner>
-    <span>Traitement en cours...</span>
-  </div>
-  }
-
-  <!-- ÉTAPE 1 : Génération -->
-  @if (step === 'generate') {
-  <section class="step-content">
-    <h3>Générer les propositions de mappage</h3>
-    <p>
-      Lancez l'analyse des métadonnées XMP pour générer automatiquement des propositions de mappage vers les champs Nemateria.
-      Les règles de validation automatique seront appliquées.
-    </p>
-
-    @if (get.scannedCollection && get.scannedCollection.alias) {
-    <div class="generate-info">
-      <mat-icon>folder_open</mat-icon>
-      <span>Collection : <strong>{{ get.scannedCollection.titre || get.scannedCollection.alias }}</strong></span>
-      <span class="notice-count">({{ get.notices.length }} notices scannées)</span>
-    </div>
-
-    <button mat-raised-button color="primary" (click)="generateFromScannedData()" [disabled]="mapping.loading()">
-      <mat-icon>auto_fix_high</mat-icon>
-      Générer les propositions de mappage
-    </button>
-    } @else {
-    <div class="empty-state">
-      <mat-icon>info</mat-icon>
-      <p>Scannez d'abord un dossier de données depuis l'onglet <strong>Scanner</strong> pour pouvoir générer les propositions.</p>
-    </div>
-    }
-
-    <!-- Résumé de la dernière génération -->
-    @if (batchResult) {
-    <div class="result-summary">
-      <h4>Résumé de la génération</h4>
-      <div class="summary-grid">
-        <div class="summary-item">
-          <span class="number">{{ batchResult.processed }}</span>
-          <span class="label">Notices traitées</span>
-        </div>
-        <div class="summary-item">
-          <span class="number">{{ batchResult.total_generated }}</span>
-          <span class="label">Propositions générées</span>
-        </div>
-        <div class="summary-item accepted">
-          <span class="number">{{ batchResult.total_auto_accepted }}</span>
-          <span class="label">Auto-acceptées</span>
-        </div>
-        <div class="summary-item pending">
-          <span class="number">{{ batchResult.total_pending }}</span>
-          <span class="label">En attente de revue</span>
-        </div>
-        <div class="summary-item rejected">
-          <span class="number">{{ batchResult.total_auto_rejected }}</span>
-          <span class="label">Auto-rejetées</span>
-        </div>
+      <!-- Étapes de progression -->
+      <div class="steps">
+        <span [class.active]="step === 'generate'" (click)="step = 'generate'">1. Générer</span>
+        <mat-icon>arrow_forward</mat-icon>
+        <span [class.active]="step === 'review'" (click)="step === 'review' || loadProposals(); step = 'review'">2.
+          Réviser</span>
+        <mat-icon>arrow_forward</mat-icon>
+        <span [class.active]="step === 'apply'">3. Appliquer</span>
       </div>
-      @if (batchResult.total_pending > 0) {
-      <button mat-raised-button color="accent" (click)="step = 'review'; loadProposals()">
-        <mat-icon>rate_review</mat-icon>
-        Passer à la revue ({{ batchResult.total_pending }} en attente)
+    </header>
+
+    <!-- Feedback -->
+    @if (feedback) {
+    <div class="feedback" [class]="feedbackType">
+      <mat-icon>{{ feedbackType === 'success' ? 'check_circle' : 'error' }}</mat-icon>
+      <span>{{ feedback }}</span>
+    </div>
+    }
+
+    <!-- Spinner -->
+    @if (mapping.loading()) {
+    <div class="loading-overlay">
+      <mat-spinner diameter="40"></mat-spinner>
+      <span>Traitement en cours...</span>
+    </div>
+    }
+  </aside>
+  <section>
+    <!-- ÉTAPE 1 : Génération -->
+    @if (step === 'generate') {
+    <section class="step-content">
+      <h3>Générer les propositions de mappage</h3>
+      <p>
+        Cette fonction permet d'identifier des métadonnées qui pourraient être présentes dans les documents mais extérieures à Nemateria, notamment sur les normes Dublin Core, IPTC...
+        Lancez l'analyse des métadonnées XMP dans les documents pour générer des propositions de mappage vers les champs
+        Nemateria.
+        Les règles de validation automatique seront appliquées.
+      </p>
+
+      @if (get.scannedCollection && get.scannedCollection.alias) {
+      <div class="generate-info">
+        <mat-icon>folder_open</mat-icon>
+        <span>Collection : <strong>{{ get.scannedCollection.titre || get.scannedCollection.alias }}</strong></span>
+        <span class="notice-count">({{ get.notices.length }} notices scannées)</span>
+      </div>
+
+      <button mat-raised-button color="primary" (click)="generateFromScannedData()" [disabled]="mapping.loading()">
+        <mat-icon>auto_fix_high</mat-icon>
+        Générer les propositions de mappage
       </button>
+      } @else {
+      <div class="empty-state">
+        <mat-icon>info</mat-icon>
+        <p>Scannez d'abord un dossier de données depuis l'onglet <strong>Scanner</strong> pour pouvoir générer les
+          propositions.</p>
+      </div>
       }
-    </div>
-    }
-  </section>
-  }
 
-  <!-- ÉTAPE 2 : Revue des propositions -->
-  @if (step === 'review') {
-  <section class="step-content">
-    <h3>Revue des propositions</h3>
-
-    <!-- Filtres -->
-    <div class="filters">
-      <mat-form-field appearance="outline">
-        <mat-label>Statut</mat-label>
-        <select matNativeControl [(ngModel)]="filterStatus" (change)="loadProposals()">
-          <option value="">Tous</option>
-          <option value="pending">En attente</option>
-          <option value="accepted">Acceptées</option>
-          <option value="rejected">Rejetées</option>
-        </select>
-      </mat-form-field>
-
-      <mat-form-field appearance="outline">
-        <mat-label>Qualité</mat-label>
-        <select matNativeControl [(ngModel)]="filterQuality" (change)="loadProposals()">
-          <option value="">Toutes</option>
-          <option value="direct">Direct</option>
-          <option value="partiel">Partiel</option>
-        </select>
-      </mat-form-field>
-
-      <mat-form-field appearance="outline">
-        <mat-label>Champ cible</mat-label>
-        <input matInput [(ngModel)]="filterNemaField" placeholder="ex: copyright" (keyup.enter)="loadProposals()">
-      </mat-form-field>
-
-      <button mat-icon-button matTooltip="Actualiser" (click)="loadProposals()">
-        <mat-icon>refresh</mat-icon>
-      </button>
-    </div>
-
-    <!-- Actions groupées -->
-    <div class="batch-actions">
-      <mat-checkbox [checked]="allSelected" (change)="toggleSelectAll()">
-        Tout sélectionner
-      </mat-checkbox>
-      <span class="selection-count">
-        @if (selectedCount > 0) { {{ selectedCount }} sélectionnée(s) }
-      </span>
-      <button mat-raised-button color="primary" [disabled]="selectedCount === 0" (click)="acceptSelected()">
-        <mat-icon>check</mat-icon> Accepter la sélection
-      </button>
-      <button mat-raised-button color="warn" [disabled]="selectedCount === 0" (click)="rejectSelected()">
-        <mat-icon>close</mat-icon> Rejeter la sélection
-      </button>
-      <button mat-button color="primary" (click)="acceptAll()" matTooltip="Accepter toutes les propositions en attente">
-        <mat-icon>done_all</mat-icon> Tout accepter
-      </button>
-    </div>
-
-    <!-- Liste des propositions regroupées par notice -->
-    @if (mapping.proposals.length === 0 && !mapping.loading()) {
-    <div class="empty-state">
-      <mat-icon>inbox</mat-icon>
-      <p>Aucune proposition ne correspond aux filtres sélectionnés.</p>
-    </div>
+      <!-- Résumé de la dernière génération -->
+      @if (batchResult) {
+      <div class="result-summary">
+        <h4>Résumé de la génération</h4>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="number">{{ batchResult.processed }}</span>
+            <span class="label">Notices traitées</span>
+          </div>
+          <div class="summary-item">
+            <span class="number">{{ batchResult.total_generated }}</span>
+            <span class="label">Propositions générées</span>
+          </div>
+          <div class="summary-item accepted">
+            <span class="number">{{ batchResult.total_auto_accepted }}</span>
+            <span class="label">Auto-acceptées</span>
+          </div>
+          <div class="summary-item pending">
+            <span class="number">{{ batchResult.total_pending }}</span>
+            <span class="label">En attente de revue</span>
+          </div>
+          <div class="summary-item rejected">
+            <span class="number">{{ batchResult.total_auto_rejected }}</span>
+            <span class="label">Auto-rejetées</span>
+          </div>
+        </div>
+        @if (batchResult.total_pending > 0) {
+        <button mat-raised-button color="accent" (click)="step = 'review'; loadProposals()">
+          <mat-icon>rate_review</mat-icon>
+          Passer à la revue ({{ batchResult.total_pending }} en attente)
+        </button>
+        }
+      </div>
+      }
+    </section>
     }
 
-    @for (entry of proposalsByNotice | keyvalue; track entry.key) {
-    <mat-expansion-panel class="notice-panel">
-      <mat-expansion-panel-header>
-        <mat-panel-title>
-          <mat-icon>description</mat-icon>
-          Notice #{{ entry.key }}
-        </mat-panel-title>
-        <mat-panel-description>
-          {{ entry.value.length }} proposition(s)
-          — {{ entry.value | proposalPendingCount }} en attente
-        </mat-panel-description>
-      </mat-expansion-panel-header>
+    <!-- ÉTAPE 2 : Revue des propositions -->
+    @if (step === 'review') {
+    <section class="step-content">
+      <h3>Revue des propositions</h3>
 
-      <table class="proposals-table">
-        <thead>
-          <tr>
-            <th class="col-select"></th>
-            <th>Champ cible (Nema)</th>
-            <th>Source</th>
-            <th>Valeur proposée</th>
-            <th>Qualité</th>
-            <th>Statut</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (proposal of entry.value; track proposal.id) {
-          <tr [class]="statusClass(proposal.status)">
-            <td class="col-select">
-              <mat-checkbox [(ngModel)]="proposal.selected" [disabled]="proposal.status !== 'pending'"></mat-checkbox>
-            </td>
-            <td class="field-name">
-              <strong>{{ proposal.nema_field }}</strong>
-            </td>
-            <td class="source">
-              <mat-chip-set>
-                <mat-chip>{{ proposal.source_namespace }}</mat-chip>
-              </mat-chip-set>
-              <span class="source-detail">{{ formatSource(proposal.source) }}</span>
-            </td>
-            <td class="value">
-              @if (isArray(proposal.proposed_value)) {
+      <!-- Filtres -->
+      <div class="filters">
+        <mat-form-field appearance="outline">
+          <mat-label>Statut</mat-label>
+          <select matNativeControl [(ngModel)]="filterStatus" (change)="loadProposals()">
+            <option value="">Tous</option>
+            <option value="pending">En attente</option>
+            <option value="accepted">Acceptées</option>
+            <option value="rejected">Rejetées</option>
+          </select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Qualité</mat-label>
+          <select matNativeControl [(ngModel)]="filterQuality" (change)="loadProposals()">
+            <option value="">Toutes</option>
+            <option value="direct">Direct</option>
+            <option value="partiel">Partiel</option>
+          </select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Champ cible</mat-label>
+          <input matInput [(ngModel)]="filterNemaField" placeholder="ex: copyright" (keyup.enter)="loadProposals()">
+        </mat-form-field>
+
+        <button mat-icon-button matTooltip="Actualiser" (click)="loadProposals()">
+          <mat-icon>refresh</mat-icon>
+        </button>
+      </div>
+
+      <!-- Actions groupées -->
+      <div class="batch-actions">
+        <mat-checkbox [checked]="allSelected" (change)="toggleSelectAll()">
+          Tout sélectionner
+        </mat-checkbox>
+        <span class="selection-count">
+          @if (selectedCount > 0) { {{ selectedCount }} sélectionnée(s) }
+        </span>
+        <button mat-raised-button color="primary" [disabled]="selectedCount === 0" (click)="acceptSelected()">
+          <mat-icon>check</mat-icon> Accepter la sélection
+        </button>
+        <button mat-raised-button color="warn" [disabled]="selectedCount === 0" (click)="rejectSelected()">
+          <mat-icon>close</mat-icon> Rejeter la sélection
+        </button>
+        <button mat-button color="primary" (click)="acceptAll()"
+          matTooltip="Accepter toutes les propositions en attente">
+          <mat-icon>done_all</mat-icon> Tout accepter
+        </button>
+      </div>
+
+      <!-- Liste des propositions regroupées par notice -->
+      @if (mapping.proposals.length === 0 && !mapping.loading()) {
+      <div class="empty-state">
+        <mat-icon>inbox</mat-icon>
+        <p>Aucune proposition ne correspond aux filtres sélectionnés.</p>
+      </div>
+      }
+
+      @for (entry of proposalsByNotice | keyvalue; track entry.key) {
+      <mat-expansion-panel class="notice-panel">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>description</mat-icon>
+            Notice #{{ entry.key }}
+          </mat-panel-title>
+          <mat-panel-description>
+            {{ entry.value.length }} proposition(s)
+            — {{ entry.value | proposalPendingCount }} en attente
+          </mat-panel-description>
+        </mat-expansion-panel-header>
+
+        <table class="proposals-table">
+          <thead>
+            <tr>
+              <th class="col-select"></th>
+              <th>Champ cible (Nema)</th>
+              <th>Source</th>
+              <th>Valeur proposée</th>
+              <th>Qualité</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (proposal of entry.value; track proposal.id) {
+            <tr [class]="statusClass(proposal.status)">
+              <td class="col-select">
+                <mat-checkbox [(ngModel)]="proposal.selected" [disabled]="proposal.status !== 'pending'"></mat-checkbox>
+              </td>
+              <td class="field-name">
+                <strong>{{ proposal.nema_field }}</strong>
+              </td>
+              <td class="source">
+                <mat-chip-set>
+                  <mat-chip>{{ proposal.source_namespace }}</mat-chip>
+                </mat-chip-set>
+                <span class="source-detail">{{ formatSource(proposal.source) }}</span>
+              </td>
+              <td class="value">
+                @if (isArray(proposal.proposed_value)) {
                 @for (v of proposal.proposed_value; track v) {
-                  <mat-chip>{{ v }}</mat-chip>
+                <mat-chip>{{ v }}</mat-chip>
                 }
-              } @else {
+                } @else {
                 <span>{{ proposal.proposed_value }}</span>
-              }
-            </td>
-            <td>
-              <span class="quality-badge" [class]="'quality-' + proposal.quality">
-                {{ qualityLabel(proposal.quality) }}
-              </span>
-            </td>
-            <td>
-              <span class="status-badge" [class]="statusClass(proposal.status)">
-                {{ proposal.status === 'pending' ? 'En attente' : proposal.status === 'accepted' ? 'Acceptée' : 'Rejetée' }}
-              </span>
-              @if (proposal.auto_validated) {
+                }
+              </td>
+              <td>
+                <span class="quality-badge" [class]="'quality-' + proposal.quality">
+                  {{ qualityLabel(proposal.quality) }}
+                </span>
+              </td>
+              <td>
+                <span class="status-badge" [class]="statusClass(proposal.status)">
+                  {{ proposal.status === 'pending' ? 'En attente' : proposal.status === 'accepted' ? 'Acceptée' :
+                  'Rejetée' }}
+                </span>
+                @if (proposal.auto_validated) {
                 <mat-icon class="auto-icon" matTooltip="Validé automatiquement par une règle">smart_toy</mat-icon>
-              }
-            </td>
-            <td class="actions">
-              @if (proposal.status === 'pending') {
-              <button mat-icon-button color="primary" matTooltip="Accepter" (click)="acceptOne(proposal)">
-                <mat-icon>check_circle</mat-icon>
-              </button>
-              <button mat-icon-button color="warn" matTooltip="Rejeter" (click)="rejectOne(proposal)">
-                <mat-icon>cancel</mat-icon>
-              </button>
-              }
-            </td>
-          </tr>
-          }
-        </tbody>
-      </table>
-    </mat-expansion-panel>
+                }
+              </td>
+              <td class="actions">
+                @if (proposal.status === 'pending') {
+                <button mat-icon-button color="primary" matTooltip="Accepter" (click)="acceptOne(proposal)">
+                  <mat-icon>check_circle</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" matTooltip="Rejeter" (click)="rejectOne(proposal)">
+                  <mat-icon>cancel</mat-icon>
+                </button>
+                }
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </mat-expansion-panel>
+      }
+
+      <!-- Bouton pour passer à l'application -->
+      @if (mapping.proposals.length > 0) {
+      <div class="apply-section">
+        <button mat-raised-button color="primary" (click)="applyAccepted()" [disabled]="mapping.loading()">
+          <mat-icon>publish</mat-icon>
+          Appliquer les propositions acceptées aux notices
+        </button>
+        <p class="hint">Les valeurs acceptées seront écrites dans les métadonnées Nemateria des notices.</p>
+      </div>
+      }
+    </section>
     }
 
-    <!-- Bouton pour passer à l'application -->
-    @if (mapping.proposals.length > 0) {
-    <div class="apply-section">
-      <button mat-raised-button color="primary" (click)="applyAccepted()" [disabled]="mapping.loading()">
-        <mat-icon>publish</mat-icon>
-        Appliquer les propositions acceptées aux notices
-      </button>
-      <p class="hint">Les valeurs acceptées seront écrites dans les métadonnées Nemateria des notices.</p>
-    </div>
+    <!-- ÉTAPE 3 : Application terminée -->
+    @if (step === 'apply') {
+    <section class="step-content step-done">
+      <mat-icon class="done-icon">task_alt</mat-icon>
+      <h3>Mappage appliqué avec succès</h3>
+      <p>Les métadonnées acceptées ont été écrites dans les notices de la collection.</p>
+      <div class="done-actions">
+        <button mat-raised-button (click)="step = 'review'; loadProposals()">
+          <mat-icon>visibility</mat-icon> Revoir les propositions
+        </button>
+        <button mat-raised-button color="primary" (click)="step = 'generate'">
+          <mat-icon>replay</mat-icon> Nouveau mappage
+        </button>
+      </div>
+    </section>
     }
   </section>
-  }
-
-  <!-- ÉTAPE 3 : Application terminée -->
-  @if (step === 'apply') {
-  <section class="step-content step-done">
-    <mat-icon class="done-icon">task_alt</mat-icon>
-    <h3>Mappage appliqué avec succès</h3>
-    <p>Les métadonnées acceptées ont été écrites dans les notices de la collection.</p>
-    <div class="done-actions">
-      <button mat-raised-button (click)="step = 'review'; loadProposals()">
-        <mat-icon>visibility</mat-icon> Revoir les propositions
-      </button>
-      <button mat-raised-button color="primary" (click)="step = 'generate'">
-        <mat-icon>replay</mat-icon> Nouveau mappage
-      </button>
-    </div>
-  </section>
-  }
 </section>

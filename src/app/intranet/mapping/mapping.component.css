@@ -1,21 +1,6 @@
-/* Container */
-.mapping-container {
-  padding: 1rem;
-  max-width: 1200px;
-  margin: 0 auto;
-}
 
-/* Header */
-.mapping-header {
-  margin-bottom: 1.5rem;
-}
-.mapping-header h2 {
-  margin: 0 0 0.25rem;
-  font-size: 1.5rem;
-}
-.mapping-header p {
-  color: #666;
-  margin: 0 0 1rem;
+.screen > section > section {
+  flex-flow:column nowrap;
 }
 
 /* Steps navigation */
