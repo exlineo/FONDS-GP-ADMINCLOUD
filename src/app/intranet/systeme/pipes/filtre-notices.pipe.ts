@@ -6,8 +6,9 @@ import { NoticeCloudI } from '../modeles/Types';
  * La valeur 'pure' permet de traiter les changements de l'objet filtre en temps réel
  */
 @Pipe({
-	name: 'filtreNotices',
-	pure: false
+    name: 'filtreNotices',
+    pure: false,
+    standalone: false
 })
 export class FiltreNoticesPipe implements PipeTransform {
 	public transform(values: Array<NoticeCloudI>, filtre:FiltrePipeModel): any[] {

@@ -20,7 +20,7 @@ export class UtilsService {
    * Connaître le type d'un objet
    * @param value Valeur dont on veut connaître le type
    */
-  typeOf(value) {
+  typeOf(value:any) {
     if(Array.isArray(value)){
       return 'array';
     }
@@ -89,20 +89,25 @@ export class UtilsService {
 			n.dc.coverage ? bg = n.dc.coverage : bg = 'assets/img/pictos/picto_media.png';
 		}else if(type && type.indexOf('application') != -1){
 			bg = 'assets/img/pictos/picto_docs.png';
-		}else{
+		}else if(n.media?.url){
+			bg = n.media.url;
+		}else if(n.media?.file && n.nema?.set_name){
 			bg = `${adr}${n.nema.set_name}/${n.media.file}`;
+		}else{
+			bg = 'assets/img/pictos/picto_docs.png';
 		};
 		return `url("${bg}")`;
     // return bg;
 	}
   setNoticeUrl(adr:string, n:NoticeCloudI){
-    return `${adr}${n.nema.set_name}/${n.media.file}`;
+    if(n.media?.url) return n.media.url;
+    return `${adr}${n.nema?.set_name ?? ''}/${n.media?.file ?? ''}`;
   }
 	/**
 	 * Jouer une vidéo ou un audio
 	 * @param ev Evéneùent déclenché
 	 */
-	play(ev){
+	play(ev:any){
     if(ev.currentTarget.previousElementSibling){
       let el = ev.currentTarget.previousElementSibling;
       if( el.tagName.indexOf('VIDEO') != -1 || el.tagName.indexOf('AUDIO') != -1 ) el.play();
@@ -112,10 +117,13 @@ export class UtilsService {
 	 * Mettre en pause un média
 	 * @param ev Evéneùent déclenché
 	 */
-	pause(ev){
+	pause(ev:any){
     if(ev.currentTarget.previousElementSibling){
 	  	let el = ev.currentTarget.previousElementSibling;
 		  if( el.tagName.indexOf('VIDEO') != -1 || el.tagName.indexOf('AUDIO') != -1 ) el.pause();
     }
 	}
+  alerte(msg:string){
+    alert(msg);
+  }
 }

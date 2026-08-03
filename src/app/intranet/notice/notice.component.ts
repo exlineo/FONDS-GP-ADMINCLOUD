@@ -1,25 +1,26 @@
-import { Component, OnInit, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
+import { Component, OnInit, EventEmitter, Input, Output, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 
 import { UtilsService } from '../systeme/library/utils.service';
 import { AuthService } from '../../extranet/systeme/services/auth.service';
-import { CloudGetService } from '../systeme/services/cloud-get.service';
+import { GetApiService } from '../systeme/services/get-api.service';
 
 @Component({
-	selector: 'app-notice',
-	templateUrl: './notice.component.html',
-	styleUrls: ['./notice.component.css'],
-
+    selector: 'app-notice',
+    templateUrl: './notice.component.html',
+    styleUrls: ['./notice.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class NoticeComponent implements OnInit, OnDestroy {
 	@Input()
-	idNotice: number | string;
+	idNotice!: number | string;
 
 	@Output()
 	fermer = new EventEmitter<boolean>();
 	update:boolean = false;
 
-	constructor(public get:CloudGetService, public utils:UtilsService, private dom:DomSanitizer, public auth:AuthService) {
+	constructor(public get:GetApiService, public utils:UtilsService, public dom:DomSanitizer, public auth:AuthService) {
 		// this.noticeServ.getNotice(this.idNotice);
 	}
 

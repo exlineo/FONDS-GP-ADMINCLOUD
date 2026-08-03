@@ -1,25 +1,39 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { HttpEvent, HttpInterceptor, HttpHandler, HttpRequest, HttpErrorResponse } from '@angular/common/http';
-import { Observable, throwError, pipe } from 'rxjs';
-import { catchError } from "rxjs/operators";
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { AuthService } from './auth.service';
 
 @Injectable()
 export class SecuriteIntercepteur implements HttpInterceptor {
-  
-  constructor(public auth:AuthService){}
+
+  private auth?: AuthService;
+
+  constructor(private injector: Injector) {}
+
+  private getAuth(): AuthService {
+    if (!this.auth) {
+      this.auth = this.injector.get(AuthService);
+    }
+    return this.auth;
+  }
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    return next.handle(req)
-    .pipe(
+    const auth = this.getAuth();
+    const authReq = auth.tokenServ.token
+      ? req.clone({ setHeaders: { Authorization: `Bearer ${auth.tokenServ.token}` } })
+      : req;
+
+    return next.handle(authReq)
+      .pipe(
         catchError((erreur) => {
           if (erreur instanceof HttpErrorResponse && erreur.status == 401) {
-            this.auth.deconnexion();
-            console.log("Une erreur s'est produite");
-            console.log(erreur); // Récupérer les erreurs et les affichers
+            auth.deconnexion();
+            console.log('Une erreur s\'est produite');
+            console.log(erreur);
           }
-          return throwError(erreur)
-          // return Observable.throw(erreur); // Retourner l'erreur dans tous les cas
-      })) as any;
-    }
+          return throwError(() => erreur);
+        })
+      ) as any;
+  }
 }

@@ -7,7 +7,7 @@ import { UtilsService } from '../systeme/library/utils.service';
 })
 export class AideService {
 
-  aide;
+  aide:any;
 
   constructor(private http:HttpClient, public utils:UtilsService) {
     this.getAide();
