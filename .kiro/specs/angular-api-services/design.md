@@ -220,7 +220,7 @@ export class CloudEditApiService {
       type: collection.typecollection,
       createur: collection.creator,
       fonds: collection.funds ?? '',
-      langue: this.getCollectionLanguage(collection)
+      langue: this.getCollectionLanguage(collection) | 'fr'
     };
   }
 
@@ -342,7 +342,7 @@ export class CloudGetApiService {
       notices: payload.notices ?? [],
       series: payload.series ?? [],
       draft: false,
-      lang: payload.langue ?? payload.lang ?? ''
+      lang: payload.langue ?? payload.lang ?? 'fr'
     };
   }
 

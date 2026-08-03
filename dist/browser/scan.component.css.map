@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["src/app/intranet/scan/scan.component.css"],
-  "sourcesContent": ["aside > section{\r\n  flex-flow: column nowrap;\r\n}\r\n\r\n.mapping-cta {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 1rem;\r\n  padding: 1rem;\r\n  margin-bottom: 1rem;\r\n  background: #e8eaf6;\r\n  border-radius: 8px;\r\n  border-left: 4px solid #3f51b5;\r\n}\r\n.mapping-cta .mapping-hint {\r\n  color: #555;\r\n  font-size: 0.85rem;\r\n}\r\n"],
-  "mappings": ";AAAA,MAAM,EAAE;AACN,aAAW,OAAO;AACpB;AAEA,CAAC;AACC,WAAS;AACT,eAAa;AACb,OAAK;AACL,WAAS;AACT,iBAAe;AACf,cAAY;AACZ,iBAAe;AACf,eAAa,IAAI,MAAM;AACzB;AACA,CAVC,YAUY,CAAC;AACZ,SAAO;AACP,aAAW;AACb;",
-  "names": []
-}

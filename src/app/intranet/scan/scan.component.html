@@ -29,11 +29,11 @@
 
       <!-- Bouton vers le mappage -->
       @if (get.scannedData.length > 0) {
-        <button mat-raised-button color="accent" (click)="goToMapping()">
-          <mat-icon>auto_fix_high</mat-icon>
-          Voir le mappage des métadonnées
-        </button>
-        <span>Visualisez et validez les correspondances XMP → Nemateria</span>
+      <button mat-raised-button color="accent" (click)="goToMapping()">
+        <mat-icon>auto_fix_high</mat-icon>
+        Voir le mappage des métadonnées
+      </button>
+      <span>Visualisez et validez les correspondances XMP → Nemateria</span>
       }
 
       @for (doc of get.scannedData; track doc; let i = $index) {
@@ -99,19 +99,23 @@
             <option value="images">Images</option>
             <option value="multimedia">Multimédia</option>
           </select>
-          <label>Créateur</label>
+          <label>Créateur *</label>
           <input name="creator" required [(ngModel)]="get.scannedCollection.createur"
             placeholder="Pas d'espaces ni de caractères spéciaux">
-          <label>Fonds</label>
+          <label>Fonds *</label>
           <input name="funds" [(ngModel)]="get.scannedCollection.fonds"
-            placeholder="Pas d'espaces ni de caractères spéciaux">
+            placeholder="Pas d'espaces ni de caractères spéciaux" required>
+          <!-- @if(get.scannedCollection.lang && get.scannedCollection.lang.length > 0){
           <label>Langue {{ get.scannedCollection.lang }}</label>
-          <!-- <select name="lang" [(ngModel)]="get.scannedCollection.lang">
-          <option value="fr_FR">Français</option>
-          <option value="en_UK">Anglais</option>
-          <option value="de_DE">Allemand</option>
-          <option value="oc_OC">Occitan</option>
-        </select> -->
+          }@else { -->
+          <label>Langue *</label>
+            <select name="lang" [(ngModel)]="get.scannedCollection.lang" required>
+              <option value="fr_FR" selected>Français</option>
+              <option value="en_UK">Anglais</option>
+              <option value="de_DE">Allemand</option>
+              <option value="oc_OC">Occitan</option>
+            </select>
+          <!-- } -->
           <label>Séries</label>
           <ul>
             @for (s of get.scannedCollection.series; track s) {
