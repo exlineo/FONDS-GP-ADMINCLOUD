@@ -2,12 +2,14 @@ import { Injectable, signal, WritableSignal, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CollectionCloud, CollectionCloudI, NoticeCloudI, PrefixCloudI } from '../modeles/Types';
 import { EditApiService } from './edit-api.service';
+import { ImportNoticesService, ImportResult } from './import-notices.service';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class GetApiService {
   private http = inject(HttpClient);
   public set = inject(EditApiService);
+  public importService = inject(ImportNoticesService);
   private apiBase = environment.apiUrl;
 
   config: { stockage: string, schemas: any, source: string } = { stockage: '', schemas: {}, source: environment.source };
@@ -32,7 +34,7 @@ export class GetApiService {
   /** Get config parameters to call api and ressources 
    * conf > la configuration à charger (1 par défaut)
   */
-  getConfig(conf?:number) {
+  getConfig(conf?: number) {
     this.api = environment.apiUrl;
     this.set.api = this.api;
 
@@ -109,18 +111,57 @@ export class GetApiService {
       complete: () => this.load = false
     });
   }
-  //   /** Create or update notices */
-  sendCloudNotices() {
+  //   /** Create or update notices using the bulk import endpoint */
+  async sendCloudNotices(): Promise<void> {
     this.load = true;
     console.log(this.notices, this.collection);
-    
-    this.set.addNoticesCollection(this.notices).subscribe({
-          next: res => {
-            console.log("Notices créées", res);
-            this.set.addCollection(this.scannedCollection, res.ids)},
-          error: er => this.load = false,
-          complete:()=> this.load = false
-        });
+
+    // Prepare payload in the format expected by POST /notices/import
+    const payload = this.notices.map(n => this.toImportPayload(n));
+
+    // Client-side validation
+    const localErrors = this.importService.validateLocally(payload);
+    if (localErrors.length > 0) {
+      console.error('Erreurs de validation locale', localErrors);
+      this.load = false;
+      this.lastImportResult = {
+        totalInserted: 0,
+        allIds: [],
+        errors: new Map([[0, { type: 'validation', details: localErrors, originalIndices: localErrors.map(e => e.index) }]]),
+        success: false
+      };
+      return;
+    }
+
+    try {
+      const result = await this.importService.importNotices(payload);
+      this.lastImportResult = result;
+
+      if (result.success && result.allIds.length > 0) {
+        // Create/update the collection with the returned IDs
+        this.set.addCollection(this.scannedCollection, result.allIds);
+      }
+    } catch (e) {
+      console.error('Erreur import notices', e);
+    } finally {
+      this.load = false;
+    }
+  }
+
+  /** Latest import result (used by UI for progress/errors display) */
+  lastImportResult: ImportResult | null = null;
+
+  /** Convert a NoticeCloudI to the import endpoint payload format */
+  private toImportPayload(notice: NoticeCloudI): any {
+    return {
+      date: notice.date ?? new Date().toISOString().slice(0, 10),
+      prefix: Array.isArray(notice.prefix) ? notice.prefix : [notice.prefix ?? 'oai_dc'],
+      metadonnees: {
+        dc: notice.dc,
+        nema: notice.nema ?? {},
+        media: notice.media ?? {}
+      }
+    };
   }
 
   /** Get data to create a collection from scanned set of data */
@@ -133,18 +174,20 @@ export class GetApiService {
 
     // Create series
     if (nema.series) {
-      let series = [];
+      let series:Array<any> = [];
       if (nema.series.indexOf(',') != -1) {
         series = nema.series.split(',');
       } else if (nema.series.indexOf(';') != -1) {
         series = nema.series.split(';');
-      } else {
-        series.push(nema.series);
+      } else if(Array.isArray(nema.series)){
+        series.concat(nema.series);
       }
-      series.forEach((s: any) => {
-        if (!this.scannedCollection.series.includes(s.trim())) {
-          this.scannedCollection.series.push(s.trim())
+      series.forEach((s: string) => {
+        console.log(series, s);
+          if (!this.scannedCollection.series.includes(s.trim())) {
+            this.scannedCollection.series.push(s.trim())
         }
+
       });
     }
     // Add notices ids to collection list of notices

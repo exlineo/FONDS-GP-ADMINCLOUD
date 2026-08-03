@@ -1,3 +1,91 @@
 aside > section{
   flex-flow: column nowrap;
 }
+
+/* ═══════ Import Progress ═══════ */
+.import-progress {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #f5f5f5;
+  border-radius: 6px;
+}
+
+.import-status {
+  margin: 0 0 0.4rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background: #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: #1976d2;
+  transition: width 0.3s ease;
+  border-radius: 4px;
+}
+
+.progress-percent {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+/* ═══════ Import Results ═══════ */
+.import-result {
+  margin-top: 1rem;
+}
+
+.import-success {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+.import-error-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #e65100;
+  font-weight: 500;
+}
+
+.import-error-batch {
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  border-left: 3px solid #e53935;
+  background: #fff3f3;
+  border-radius: 4px;
+}
+
+.import-error-batch h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  color: #c62828;
+}
+
+.error-list {
+  list-style: disc inside;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.error-list li {
+  margin-bottom: 0.2rem;
+}
+
+.server-error-msg {
+  font-size: 0.85rem;
+  color: #555;
+  margin: 0.25rem 0;
+}

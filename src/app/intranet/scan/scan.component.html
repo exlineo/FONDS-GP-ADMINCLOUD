@@ -25,7 +25,7 @@
     </header>
     @if (get.scannedData) {
     <article>
-      <h3>Notices scannées</h3>
+      <h3>Notices scannées : @if(get.scannedData.length > 0){ {{ (get.scannedData.length) }} }</h3>
 
       <!-- Bouton vers le mappage -->
       @if (get.scannedData.length > 0) {
@@ -105,9 +105,6 @@
           <label>Fonds *</label>
           <input name="funds" [(ngModel)]="get.scannedCollection.fonds"
             placeholder="Pas d'espaces ni de caractères spéciaux" required>
-          <!-- @if(get.scannedCollection.lang && get.scannedCollection.lang.length > 0){
-          <label>Langue {{ get.scannedCollection.lang }}</label>
-          }@else { -->
           <label>Langue *</label>
             <select name="lang" [(ngModel)]="get.scannedCollection.lang" required>
               <option value="fr_FR" selected>Français</option>
@@ -115,29 +112,74 @@
               <option value="de_DE">Allemand</option>
               <option value="oc_OC">Occitan</option>
             </select>
-          <!-- } -->
           <label>Séries</label>
           <ul>
             @for (s of get.scannedCollection.series; track s) {
             <li> {{ s }} </li>
             }
           </ul>
-          <!-- <input name="seres" [(ngModel)]="get.scannedCollection.series" placeholder="Séparées par des virgules"> -->
           <div>
             @if (!get.scannedCollection.id) {
-            <input type="submit" value="Créer la collection" [disabled]="f.invalid">
+            <input type="submit" value="Créer la collection" [disabled]="f.invalid || (get.importService.importing$ | async)">
             }
             @if (get.scannedCollection.id) {
-            <input type="submit" value="Mettre à jour la collection" [disabled]="f.invalid">
+            <input type="submit" value="Mettre à jour la collection" [disabled]="f.invalid || (get.importService.importing$ | async)">
             }
             <input type="reset" value="Annuler">
           </div>
         </form>
+
+        <!-- ═══════ Import Progress UI ═══════ -->
+        @if (get.importService.progress$ | async; as progress) {
+          <div class="import-progress">
+            <p class="import-status">{{ progress.message }}</p>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" [style.width.%]="progress.percent"></div>
+            </div>
+            <span class="progress-percent">{{ progress.percent }}%</span>
+          </div>
+        }
+
+        <!-- ═══════ Import Results ═══════ -->
+        @if (get.lastImportResult) {
+          <div class="import-result">
+            @if (get.lastImportResult.success) {
+              <p class="import-success">
+                <mat-icon>check_circle</mat-icon>
+                {{ get.lastImportResult.totalInserted }} notice(s) importée(s) avec succès.
+              </p>
+            } @else {
+              <p class="import-error-summary">
+                <mat-icon>warning</mat-icon>
+                Import terminé avec des erreurs. {{ get.lastImportResult.totalInserted }} notice(s) importée(s).
+              </p>
+
+              <!-- Error details per batch -->
+              @for (entry of get.lastImportResult.errors | keyvalue; track entry.key) {
+                <div class="import-error-batch">
+                  @if (entry.value.type === 'validation') {
+                    <h4>Erreurs de validation (lot {{ (+entry.key) + 1 }})</h4>
+                    <ul class="error-list">
+                      @for (detail of $any(entry.value.details); track detail.index) {
+                        <li>
+                          <strong>Notice #{{ detail.index + 1 }}</strong> : {{ detail.reason }}
+                        </li>
+                      }
+                    </ul>
+                  } @else {
+                    <h4>Erreur serveur (lot {{ (+entry.key) + 1 }})</h4>
+                    <p class="server-error-msg">{{ entry.value.details }}</p>
+                    <button mat-stroked-button color="warn" (click)="retryFailedBatch(+entry.key)">
+                      <mat-icon>refresh</mat-icon> Réessayer ce lot
+                    </button>
+                  }
+                </div>
+              }
+            }
+          </div>
+        }
         }
       </article>
-      <!-- <article *ngIf="get.scannedData">
-    <div></div>
-  </article> -->
     </section>
     }
   </aside>
