@@ -1,0 +1,27 @@
+on:
+  push:
+    branches:
+      - API
+name: 🚀 Build et mise en production
+jobs:
+  web-deploy:
+    name: 🎉 Deploy
+    runs-on: ubuntu-latest
+    steps:
+    - name: 🚚 Get latest code
+      uses: actions/checkout@v3
+
+    - name: 🛠 Build Angular app
+      run: |
+        npm install -g @angular/cli
+        npm install
+        ng build
+
+    - name: 📂 Sync files
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+      with:
+        server: ${{ secrets.FGP_DEV_FTP_URL }}
+        username: ${{ secrets.FGP_DEV_FTP_USER }}
+        password: ${{ secrets.FGP_DEV_FTP_PASSWORD }}
+        local-dir: dist/browser/
+        server-dir: '/admincollections/'
