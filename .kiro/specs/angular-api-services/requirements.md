@@ -33,7 +33,7 @@ Create duplicate Angular services that mirror the existing service interfaces (A
 
 ### Requirement 2: Cloud Get API Service Creation
 
-**User Story:** As a developer, I want a CloudGetApiService that mirrors CloudGetService's data retrieval functionality using signals, so that I can fetch collections, notices, and folder data from the Symfony API.
+**User Story:** As a developer, I want a GetApiService that mirrors CloudGetService's data retrieval functionality using signals, so that I can fetch collections, notices, and folder data from the Symfony API.
 
 #### Acceptance Criteria
 

@@ -1,20 +1,20 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpClient } from '@angular/common/http';
 import { Subject, throwError } from 'rxjs';
-import { CloudGetApiService } from './cloud-get-api.service';
-import { CloudEditApiService } from './cloud-edit-api.service';
+import { GetApiService } from './get-api.service';
+import { CloudEditApiService } from './edit-api.service';
 
 /**
  * Property 9: Load signal lifecycle
  *
- * For any data-fetching method in CloudGetApiService (getCollections, getNoticesByCollec,
+ * For any data-fetching method in GetApiService (getCollections, getNoticesByCollec,
  * getFolders, scanFolder), the load signal SHALL be true while the HTTP request is in flight
  * and SHALL be false after the request completes (whether success or error).
  *
  * **Validates: Requirements 2.14, 2.15**
  */
-describe('CloudGetApiService - Property 9: Load signal lifecycle', () => {
-  let service: CloudGetApiService;
+describe('GetApiService - Property 9: Load signal lifecycle', () => {
+  let service: GetApiService;
   let httpSpy: jasmine.SpyObj<HttpClient>;
 
   beforeEach(() => {
@@ -22,13 +22,13 @@ describe('CloudGetApiService - Property 9: Load signal lifecycle', () => {
 
     TestBed.configureTestingModule({
       providers: [
-        CloudGetApiService,
+        GetApiService,
         CloudEditApiService,
         { provide: HttpClient, useValue: httpSpy }
       ]
     });
 
-    service = TestBed.inject(CloudGetApiService);
+    service = TestBed.inject(GetApiService);
   });
 
   describe('getCollections', () => {

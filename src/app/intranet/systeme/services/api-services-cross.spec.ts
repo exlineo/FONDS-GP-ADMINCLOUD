@@ -3,8 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { of } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { CloudEditApiService } from './cloud-edit-api.service';
-import { CloudGetApiService } from './cloud-get-api.service';
+import { CloudEditApiService } from './edit-api.service';
+import { GetApiService } from './get-api.service';
 import { MediaApiService } from './media-api.service';
 import { UserApiService } from './user-api.service';
 import { AuthApiService } from '../../../extranet/systeme/services/auth-api.service';
@@ -60,8 +60,8 @@ describe('Cross-service Property 12: All API requests use environment.apiUrl bas
     });
   });
 
-  describe('CloudGetApiService - getCollections uses environment.apiUrl', () => {
-    let service: CloudGetApiService;
+  describe('GetApiService - getCollections uses environment.apiUrl', () => {
+    let service: GetApiService;
     let httpSpy: jasmine.SpyObj<HttpClient>;
 
     beforeEach(() => {
@@ -71,13 +71,13 @@ describe('Cross-service Property 12: All API requests use environment.apiUrl bas
 
       TestBed.configureTestingModule({
         providers: [
-          CloudGetApiService,
+          GetApiService,
           CloudEditApiService,
           { provide: HttpClient, useValue: httpSpy }
         ]
       });
 
-      service = TestBed.inject(CloudGetApiService);
+      service = TestBed.inject(GetApiService);
     });
 
     it('should send GET request with URL starting with environment.apiUrl', () => {

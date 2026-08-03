@@ -13,7 +13,7 @@ This feature creates five new Angular injectable services that mirror the existi
 │  Existing Services (unchanged)    │  New API Services (-api)     │
 │  ┌─────────────────────────┐     │  ┌─────────────────────────┐ │
 │  │ AuthService             │     │  │ AuthApiService           │ │
-│  │ CloudGetService         │     │  │ CloudGetApiService       │ │
+│  │ CloudGetService         │     │  │ GetApiService       │ │
 │  │ CloudEditService        │     │  │ CloudEditApiService      │ │
 │  │ MediaService            │     │  │ MediaApiService          │ │
 │  │ UserService             │     │  │ UserApiService           │ │
@@ -249,7 +249,7 @@ export class CloudEditApiService {
 
 ---
 
-### 3. CloudGetApiService
+### 3. GetApiService
 
 **File:** `src/app/intranet/systeme/services/cloud-get-api.service.ts`
 
@@ -267,7 +267,7 @@ import { CloudEditApiService } from './cloud-edit-api.service';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
-export class CloudGetApiService {
+export class GetApiService {
   private http = inject(HttpClient);
   public set = inject(CloudEditApiService);
   private apiBase = environment.apiUrl;
@@ -502,7 +502,7 @@ date / timecode    → timecode
 | Scenario | Behavior |
 |----------|----------|
 | Login failure (AuthApiService) | Call `NotificationService.openSnackBar()` with error message; state remains unauthenticated |
-| Data fetch failure (CloudGetApiService) | Set `load` signal to `false`; log error to console |
+| Data fetch failure (GetApiService) | Set `load` signal to `false`; log error to console |
 | CRUD failure (CloudEditApiService) | Log error to console; no state mutation |
 | Media operation failure | Observable propagates error to subscriber |
 
@@ -520,7 +520,7 @@ AuthApiService
 CloudEditApiService
   └── HttpClient
 
-CloudGetApiService
+GetApiService
   ├── HttpClient
   └── CloudEditApiService
 
@@ -540,7 +540,7 @@ All services depend on `environment.apiUrl` for base URL configuration. The exis
 | Service | File Path |
 |---------|-----------|
 | AuthApiService | `src/app/extranet/systeme/services/auth-api.service.ts` |
-| CloudGetApiService | `src/app/intranet/systeme/services/cloud-get-api.service.ts` |
+| GetApiService | `src/app/intranet/systeme/services/cloud-get-api.service.ts` |
 | CloudEditApiService | `src/app/intranet/systeme/services/cloud-edit-api.service.ts` |
 | MediaApiService | `src/app/intranet/systeme/services/media-api.service.ts` |
 | UserApiService | `src/app/intranet/systeme/services/user-api.service.ts` |
@@ -601,7 +601,7 @@ All services depend on `environment.apiUrl` for base URL configuration. The exis
 
 ### Property 9: Load signal lifecycle
 
-*For any* data-fetching method in CloudGetApiService (`getCollections`, `getNoticesByCollec`, `getFolders`, `scanFolder`), the `load` signal SHALL be `true` while the HTTP request is in flight and SHALL be `false` after the request completes (whether success or error).
+*For any* data-fetching method in GetApiService (`getCollections`, `getNoticesByCollec`, `getFolders`, `scanFolder`), the `load` signal SHALL be `true` while the HTTP request is in flight and SHALL be `false` after the request completes (whether success or error).
 
 **Validates: Requirements 2.14, 2.15**
 

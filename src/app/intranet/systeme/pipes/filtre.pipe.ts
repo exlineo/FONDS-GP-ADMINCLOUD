@@ -1,5 +1,4 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { CloudGetService } from '../services/cloud-get.service';
 import { NoticeCloudI } from '../modeles/Types';
 
 @Pipe({

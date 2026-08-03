@@ -2,7 +2,7 @@ import { Component, OnInit, EventEmitter, Input, Output, ChangeDetectionStrategy
 import { CollectionCloudI } from '../systeme/modeles/Types';
 import { NotificationService } from '../../extranet/systeme/services/notification.service';
 import { TokenService } from '../../extranet/systeme/services/token.service';
-import { CloudGetApiService } from '../systeme/services/cloud-get-api.service';
+import { GetApiService } from '../systeme/services/get-api.service';
 
 @Component({
 	selector: 'app-collection',
@@ -22,7 +22,7 @@ export class CollectionComponent {
 	@Output()
 	fermer = new EventEmitter<boolean>();
 
-	get: CloudGetApiService = inject(CloudGetApiService);
+	get: GetApiService = inject(GetApiService);
 	tokenServ: TokenService = inject(TokenService);
 	l: NotificationService = inject(NotificationService);
 

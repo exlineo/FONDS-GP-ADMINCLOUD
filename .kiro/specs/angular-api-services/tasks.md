@@ -2,7 +2,7 @@
 
 ## Overview
 
-Create five new Angular injectable services (AuthApiService, CloudEditApiService, CloudGetApiService, MediaApiService, UserApiService) that mirror existing service interfaces using Angular signals for state and `inject()` for DI, communicating with the Symfony REST API via HttpClient. Services are placed alongside existing files with an `-api` suffix and require no modifications to existing code.
+Create five new Angular injectable services (AuthApiService, CloudEditApiService, GetApiService, MediaApiService, UserApiService) that mirror existing service interfaces using Angular signals for state and `inject()` for DI, communicating with the Symfony REST API via HttpClient. Services are placed alongside existing files with an `-api` suffix and require no modifications to existing code.
 
 ## Tasks
 
@@ -52,8 +52,8 @@ Create five new Angular injectable services (AuthApiService, CloudEditApiService
     - **Property 3: Deconnexion resets all auth state**
     - **Validates: Requirements 1.5**
 
-- [x] 3. Create CloudGetApiService
-  - [x] 3.1 Implement CloudGetApiService with signal state and data fetching methods
+- [x] 3. Create GetApiService
+  - [x] 3.1 Implement GetApiService with signal state and data fetching methods
     - Create `src/app/intranet/systeme/services/cloud-get-api.service.ts`
     - Implement `@Injectable({ providedIn: 'root' })` class with `inject()` for HttpClient and CloudEditApiService
     - Implement all WritableSignal state properties: `collections`, `collection`, `notices`, `notice`, `scannedFolders`, `scannedData`, `load`
@@ -130,7 +130,7 @@ Create five new Angular injectable services (AuthApiService, CloudEditApiService
 - Property tests validate universal correctness properties from the design document
 - Unit tests validate specific examples and edge cases
 - The project uses Jasmine/Karma as the test framework (`ng test`)
-- CloudEditApiService is created first (task 1) since CloudGetApiService depends on it via `inject()`
+- CloudEditApiService is created first (task 1) since GetApiService depends on it via `inject()`
 - All services use `environment.apiUrl` as base URL and rely on the existing interceptor chain for auth headers
 - No existing files are modified — all new files are created alongside existing services
 

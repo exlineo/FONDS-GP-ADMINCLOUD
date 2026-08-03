@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { TokenService } from '../../extranet/systeme/services/token.service';
-import { CloudGetApiService } from '../systeme/services/cloud-get-api.service';
+import { GetApiService } from '../systeme/services/get-api.service';
 
 @Component({
     selector: 'app-scan',
@@ -16,7 +16,7 @@ export class ScanComponent implements OnInit {
   idcollection:number = -1;
 
   constructor(
-    public get: CloudGetApiService,
+    public get: GetApiService,
     public token: TokenService,
     private router: Router
   ) { }

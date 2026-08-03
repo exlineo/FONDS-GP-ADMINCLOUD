@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
-import { CloudGetApiService } from '../../systeme/services/cloud-get-api.service';
+import { GetApiService } from '../../systeme/services/get-api.service';
 
 @Component({
     selector: 'app-interface',
@@ -10,6 +10,6 @@ import { CloudGetApiService } from '../../systeme/services/cloud-get-api.service
 })
 export class InterfaceComponent {
 
-	get = inject(CloudGetApiService);
+	get = inject(GetApiService);
 
 }

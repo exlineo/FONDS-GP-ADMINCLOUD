@@ -3,7 +3,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 
 import { UtilsService } from '../systeme/library/utils.service';
 import { AuthService } from '../../extranet/systeme/services/auth.service';
-import { CloudGetApiService } from '../systeme/services/cloud-get-api.service';
+import { GetApiService } from '../systeme/services/get-api.service';
 
 @Component({
     selector: 'app-notice',
@@ -20,7 +20,7 @@ export class NoticeComponent implements OnInit, OnDestroy {
 	fermer = new EventEmitter<boolean>();
 	update:boolean = false;
 
-	constructor(public get:CloudGetApiService, public utils:UtilsService, public dom:DomSanitizer, public auth:AuthService) {
+	constructor(public get:GetApiService, public utils:UtilsService, public dom:DomSanitizer, public auth:AuthService) {
 		// this.noticeServ.getNotice(this.idNotice);
 	}
 

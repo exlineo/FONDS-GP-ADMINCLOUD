@@ -2,8 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
-import { CloudEditApiService } from './cloud-edit-api.service';
-import { CloudGetApiService } from './cloud-get-api.service';
+import { CloudEditApiService } from './edit-api.service';
+import { GetApiService } from './get-api.service';
 import { MediaApiService } from './media-api.service';
 import { UserApiService } from './user-api.service';
 import { AuthApiService } from '../../../extranet/systeme/services/auth-api.service';
@@ -28,8 +28,8 @@ describe('API Services DI Pattern Validation', () => {
       expect(CloudEditApiService.length).toBe(0);
     });
 
-    it('CloudGetApiService constructor should have 0 parameters (uses inject())', () => {
-      expect(CloudGetApiService.length).toBe(0);
+    it('GetApiService constructor should have 0 parameters (uses inject())', () => {
+      expect(GetApiService.length).toBe(0);
     });
 
     it('MediaApiService constructor should have 0 parameters (uses inject())', () => {
@@ -63,16 +63,16 @@ describe('API Services DI Pattern Validation', () => {
       expect(service).toBeInstanceOf(CloudEditApiService);
     });
 
-    it('CloudGetApiService should be injectable without being listed as a provider', () => {
+    it('GetApiService should be injectable without being listed as a provider', () => {
       TestBed.configureTestingModule({
         providers: [
           { provide: HttpClient, useValue: jasmine.createSpyObj('HttpClient', ['get', 'post', 'put', 'delete']) }
         ]
       });
 
-      const service = TestBed.inject(CloudGetApiService);
+      const service = TestBed.inject(GetApiService);
       expect(service).toBeTruthy();
-      expect(service).toBeInstanceOf(CloudGetApiService);
+      expect(service).toBeInstanceOf(GetApiService);
     });
 
     it('MediaApiService should be injectable without being listed as a provider', () => {
@@ -124,7 +124,7 @@ describe('API Services DI Pattern Validation', () => {
      * to be provided. Since we only provide HttpClient (and required auth dependencies for AuthApiService),
      * a successful injection proves no dependency on old services exists.
      *
-     * Allowed dependencies: HttpClient, Router, NotificationService, TokenService, CloudEditApiService (for CloudGetApiService)
+     * Allowed dependencies: HttpClient, Router, NotificationService, TokenService, CloudEditApiService (for GetApiService)
      */
 
     afterEach(() => {
@@ -142,15 +142,15 @@ describe('API Services DI Pattern Validation', () => {
       expect(() => TestBed.inject(CloudEditApiService)).not.toThrow();
     });
 
-    it('CloudGetApiService should resolve with only HttpClient provided (depends on CloudEditApiService, not old services)', () => {
+    it('GetApiService should resolve with only HttpClient provided (depends on CloudEditApiService, not old services)', () => {
       TestBed.configureTestingModule({
         providers: [
           { provide: HttpClient, useValue: jasmine.createSpyObj('HttpClient', ['get', 'post', 'put', 'delete']) }
         ]
       });
 
-      // CloudGetApiService depends on CloudEditApiService (also providedIn: root), not on old cloud-get.service
-      expect(() => TestBed.inject(CloudGetApiService)).not.toThrow();
+      // GetApiService depends on CloudEditApiService (also providedIn: root), not on old cloud-get.service
+      expect(() => TestBed.inject(GetApiService)).not.toThrow();
     });
 
     it('MediaApiService should resolve with only HttpClient provided (no old service deps)', () => {

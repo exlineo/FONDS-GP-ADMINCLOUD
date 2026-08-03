@@ -1,11 +1,11 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, switchMap } from 'rxjs';
-import { CollectionCloudI, NoticeCloudI } from '../modeles/Types';
+import { Observable } from 'rxjs';
+import { CollectionCloudI, NoticeCloudI, PrefixCloudI } from '../modeles/Types';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
-export class CloudEditApiService {
+export class EditApiService {
   private http = inject(HttpClient);
   private apiBase = environment.apiUrl;
 
@@ -69,6 +69,14 @@ export class CloudEditApiService {
     return this.http.delete(`${this.apiBase}/notices/batch`, {
       body: dels.map((value) => Number(value))
     });
+  }
+
+  /** Update the schema of a prefix in the configuration */
+  updatePrefixSchema(prefix: PrefixCloudI): Observable<any> {
+    return this.http.put(
+      `${this.apiBase}/configurations/${encodeURIComponent(prefix.id)}/schema`,
+      { schema: prefix.schema }
+    );
   }
 
   private toCollectionPayload(collection: CollectionCloudI): any {

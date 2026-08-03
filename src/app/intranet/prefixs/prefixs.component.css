@@ -1,0 +1,78 @@
+/* ── Schema list ─────────────────────────────────────── */
+.schema-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.schema-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0;
+}
+
+.schema-value {
+  flex: 1;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.schema-input {
+  flex: 1;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: monospace;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.schema-input:focus {
+  border-color: #1976d2;
+}
+
+/* ── Icon actions ────────────────────────────────────── */
+.icon-action {
+  font-size: 1.1rem;
+  height: 1.1rem;
+  width: 1.1rem;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.icon-action:hover { opacity: 1; }
+.icon-action.edit:hover  { color: #1976d2; }
+.icon-action.del:hover   { color: #e53935; }
+.icon-action.ok:hover    { color: #43a047; }
+.icon-action.cancel:hover { color: #e53935; }
+
+/* ── Add row ─────────────────────────────────────────── */
+.schema-add {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+/* ── Save button ─────────────────────────────────────── */
+.schema-save {
+  margin-top: 0.8rem;
+}
+
+.schema-save button {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* ── Feedback ────────────────────────────────────────── */
+.save-feedback {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.save-feedback.success { color: #43a047; }
+.save-feedback.error   { color: #e53935; }

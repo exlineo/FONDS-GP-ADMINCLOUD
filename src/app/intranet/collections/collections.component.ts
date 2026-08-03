@@ -3,7 +3,7 @@ import { UtilsService } from '../systeme/library/utils.service';
 import { CollectionCloudI } from '../systeme/modeles/Types';
 import { NotificationService } from '../../extranet/systeme/services/notification.service';
 import { TokenService } from '../../extranet/systeme/services/token.service';
-import { CloudGetApiService } from '../systeme/services/cloud-get-api.service';
+import { GetApiService } from '../systeme/services/get-api.service';
 
 @Component({
   selector: 'app-collections',
@@ -15,7 +15,7 @@ import { CloudGetApiService } from '../systeme/services/cloud-get-api.service';
 export class CollectionsComponent implements OnInit {
 
   tokenServ:TokenService = inject(TokenService);
-  get:CloudGetApiService = inject(CloudGetApiService);
+  get:GetApiService = inject(GetApiService);
   utils:UtilsService = inject(UtilsService);
   l:NotificationService = inject(NotificationService);
 

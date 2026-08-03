@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpClient } from '@angular/common/http';
 import { of } from 'rxjs';
-import { CloudEditApiService } from './cloud-edit-api.service';
+import { CloudEditApiService } from './edit-api.service';
 import { NoticeCloudI } from '../modeles/Types';
 
 /**

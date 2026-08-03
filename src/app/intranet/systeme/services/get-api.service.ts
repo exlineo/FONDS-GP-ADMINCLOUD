@@ -1,13 +1,13 @@
 import { Injectable, signal, WritableSignal, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CollectionCloud, CollectionCloudI, NoticeCloudI, PrefixCloudI } from '../modeles/Types';
-import { CloudEditApiService } from './cloud-edit-api.service';
+import { EditApiService } from './edit-api.service';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
-export class CloudGetApiService {
+export class GetApiService {
   private http = inject(HttpClient);
-  public set = inject(CloudEditApiService);
+  public set = inject(EditApiService);
   private apiBase = environment.apiUrl;
 
   config: { stockage: string, schemas: any, source: string } = { stockage: '', schemas: {}, source: environment.source };
@@ -29,12 +29,14 @@ export class CloudGetApiService {
   fakeId: string = '';
 
 
-  /** Get config parameters to call api and ressources from Cloud */
-  getCloudConfig() {
+  /** Get config parameters to call api and ressources 
+   * conf > la configuration à charger (1 par défaut)
+  */
+  getConfig(conf?:number) {
     this.api = environment.apiUrl;
     this.set.api = this.api;
 
-    this.http.get<any[]>(this.api + '/configurations/' + environment.source).subscribe({
+    this.http.get<any[]>(this.api + '/configurations/' + (conf || environment.source)).subscribe({
       next: (p: any) => {
         this.config.source = p.source;
         this.config.schemas = p.schema;

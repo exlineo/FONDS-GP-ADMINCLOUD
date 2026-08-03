@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { CloudGetApiService } from '../systeme/services/cloud-get-api.service';
+import { GetApiService } from '../systeme/services/get-api.service';
 import {
   MappingApiService,
   MappingProposal,
@@ -39,7 +39,7 @@ export class MappingComponent implements OnInit {
   step: 'generate' | 'review' | 'apply' = 'generate';
 
   constructor(
-    public get: CloudGetApiService,
+    public get: GetApiService,
     public mapping: MappingApiService
   ) {}
 
