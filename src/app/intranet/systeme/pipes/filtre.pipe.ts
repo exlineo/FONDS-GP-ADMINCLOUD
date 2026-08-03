@@ -1,12 +1,12 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { CloudGetService } from '../services/cloud-get.service';
 import { NoticeCloudI } from '../modeles/Types';
 
 @Pipe({
-	name: 'filtre'
+    name: 'filtre',
+    standalone: false
 })
 export class FiltrePipe implements PipeTransform {
-	public transform(values: any[], filter: any): any[] {
+	public transform(values: any[], filter: any): any[] | undefined {
 		if (!values || !values.length) return [];
 		if (!filter) return values;
 
@@ -34,7 +34,8 @@ export class FiltrePipe implements PipeTransform {
 }
 /* Get media URL */
 @Pipe({
-	name: 'mediaUrl'
+    name: 'mediaUrl',
+    standalone: false
 })
 export class MediaUrlPipe implements PipeTransform {
   // constructor(private get:CloudGetService){}
@@ -47,12 +48,13 @@ export class MediaUrlPipe implements PipeTransform {
 }
 /* Return object if not string */
 @Pipe({
-	name: 'isString'
+    name: 'isString',
+    standalone: false
 })
 export class IsStringPipe implements PipeTransform {
   // constructor(private get:CloudGetService){}
 	public transform(val:any) {
     if(!val) return;
-    console.log(val.filter( s => typeof s !== 'string'));
+    console.log(val.filter( (s:any) => typeof s !== 'string'));
 	}
 }

@@ -1,49 +1,119 @@
 <section class="screen double">
-  <!-- <aside class="left-panel" [@openCloseLeftPanel]="leftPanelIsOpen ? 'open' : 'closed' "> -->
   <aside class="left-panel">
-      <header>
-          <h1>{{ l.t['COLLECTION'] }}</h1>
-          <!-- <mat-icon matTooltip="Ajouter une collection" (click)="detailsCollec = true; prefix = null">playlist_add</mat-icon> -->
-          <mat-icon [matTooltip]="l.t['PREFIX_ADD']" routerLink="/intranet/scan">playlist_add</mat-icon>
-      </header>
-      <ul>
-          <li *ngFor="let prefix of get.prefixs; let i=index" (click)="prefClick(i) ">
-              {{ prefix.title }}
-          </li>
-      </ul>
+    <header>
+      <h1>{{ l.t['COLLECTION'] }}</h1>
+      <mat-icon [matTooltip]="l.t['PREFIX_ADD']" routerLink="/intranet/scan">playlist_add</mat-icon>
+    </header>
+    <ul>
+      @for (prefix of get.prefixs; track prefix; let i = $index) {
+        <li (click)="prefClick(i)">
+          {{ prefix.title }}
+        </li>
+      }
+    </ul>
   </aside>
+
   <section>
-      <header>
-          <div *ngIf="prefix">
-              <mat-icon [matTooltip]="l.t['PREFIX_DEL']" (click)="delete = true">delete</mat-icon>
-              <mat-icon [matTooltip]="l.t['PREFIX_EDIT']" (click)="detailsCollec = true">edit</mat-icon>
-          </div>
-          <h2>{{ l.t['PREFIXS'] }}</h2>
-      </header>
-      <article *ngIf="prefix">
+    <!-- <header>
+      @if (prefix) {
+        <div>
+          <mat-icon [matTooltip]="l.t['PREFIX_DEL']" (click)="delete = true">delete</mat-icon>
+          <mat-icon [matTooltip]="l.t['PREFIX_EDIT']" (click)="detailsCollec = true">edit</mat-icon>
+        </div>
+      }
+    </header> -->
+    <h2>{{ l.t['PREFIXS'] }}</h2>
+
+    @if (prefix) {
+      <article>
         <h3>{{ prefix.title }}</h3>
-          <ul>
-            <li>Id : {{ prefix.id }}</li>
-            <li>Id : {{ prefix.prefix }}</li>
-            <li>{{ l.t['SCHEMA'] }} :
-              <ul *ngFor="let s of prefix.schema">
-                <li>
-                  {{ s }}
+        <ul>
+          <li>Id : {{ prefix.id }}</li>
+          <li>Prefix : {{ prefix.prefix }}</li>
+          <li>
+            <strong>{{ l.t['SCHEMA'] }}</strong>
+
+            <!-- Schema list with inline edit & delete -->
+            <ul class="schema-list">
+              @for (s of editableSchema; track s; let i = $index) {
+                <li class="schema-item">
+
+                  @if (editingIndex === i) {
+                    <!-- Inline edit mode -->
+                    <input
+                      class="schema-input"
+                      [(ngModel)]="editingValue"
+                      (keyup.enter)="confirmEdit(i)"
+                      (keyup.escape)="cancelEdit()"
+                      autofocus
+                    />
+                    <mat-icon matTooltip="Valider" (click)="confirmEdit(i)" class="icon-action ok">check</mat-icon>
+                    <mat-icon matTooltip="Annuler" (click)="cancelEdit()" class="icon-action cancel">close</mat-icon>
+                  } @else {
+                    <!-- Display mode -->
+                    <span class="schema-value">{{ s }}</span>
+                    <mat-icon matTooltip="Modifier" (click)="startEdit(i)" class="icon-action edit">edit</mat-icon>
+                    <mat-icon matTooltip="Supprimer" (click)="removeSchemaItem(i)" class="icon-action del">delete</mat-icon>
+                  }
+
                 </li>
-              </ul>
-            </li>
-          </ul>
+              }
+            </ul>
+
+            <!-- Add new schema item -->
+            <div class="schema-add">
+              <input
+                class="schema-input"
+                [(ngModel)]="newSchemaItem"
+                placeholder="Nouveau préfix…"
+                (keyup.enter)="addSchemaItem()"
+              />
+              <mat-icon matTooltip="Ajouter" (click)="addSchemaItem()" class="icon-action ok">add_circle</mat-icon>
+            </div>
+
+            <!-- Save button — visible only when modified -->
+            @if (schemaModified) {
+              <div class="schema-save">
+                <button
+                  mat-raised-button
+                  color="primary"
+                  (click)="saveSchema()"
+                  [disabled]="saveStatus === 'saving'"
+                >
+                  <mat-icon>save</mat-icon>
+                  @if (saveStatus === 'saving') {
+                    Sauvegarde…
+                  } @else {
+                    Sauvegarder le schema
+                  }
+                </button>
+              </div>
+            }
+
+            <!-- Feedback messages -->
+            @if (saveStatus === 'success') {
+              <p class="save-feedback success">✔ Schema mis à jour avec succès.</p>
+            }
+            @if (saveStatus === 'error') {
+              <p class="save-feedback error">✘ Erreur lors de la mise à jour.</p>
+            }
+
+          </li>
+        </ul>
       </article>
+    }
   </section>
 </section>
 
-<!-- VALIDATE THE PREFIX DELETATION -->
-<section class="pop-up" *ngIf="delete && tokenServ.statut >=2">
-  <article>
+<!-- VALIDATE THE PREFIX DELETION -->
+@if (delete && tokenServ.statut >= 2) {
+  <section class="pop-up">
+    <article>
       <h2>{{ l.t['SUR'] }}</h2>
       <p>
-          <mat-icon [matTooltip]="l.t['ANNULE_DEL']" (click)="delete = false" class="grand">cancel</mat-icon>
-          <mat-icon [matTooltip]="l.t['VALIDE_DEL']" (click)="colServ.supprCollec(colServ.collection._id);delete = false" class="grand">check_circle</mat-icon>
+        <mat-icon [matTooltip]="l.t['ANNULE_DEL']" (click)="delete = false" class="grand">cancel</mat-icon>
+        <mat-icon [matTooltip]="l.t['VALIDE_DEL']" (click)="utils.alerte('Manque la fonction supprCollec'); delete = false" class="grand">check_circle</mat-icon>
       </p>
-  </article>
-</section>
+    </article>
+  </section>
+}

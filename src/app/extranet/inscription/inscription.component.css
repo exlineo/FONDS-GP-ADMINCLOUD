@@ -1,12 +1,18 @@
-/* formulaire */
+:host {
+  display: block;
+}
+
+section {
+  padding: 8px 0;
+}
 
 .formulaire {
   display: flex;
   flex-direction: column;
-
-      background: white;
+  gap: 4px;
+  width: 100%;
 }
 
-.formulaire>* {
+.formulaire mat-form-field {
   width: 100%;
 }

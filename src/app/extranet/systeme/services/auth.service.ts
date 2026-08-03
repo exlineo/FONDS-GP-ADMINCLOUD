@@ -3,11 +3,10 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
-import { environment } from 'src/environments/environment';
 import { NotificationService } from "../../systeme/services/notification.service";
-
-import { UserModel } from "src/app/extranet/systeme/modeles/user.modele";
 import { TokenService } from './token.service';
+import { UserModel } from '../modeles/user.modele';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -15,12 +14,36 @@ import { TokenService } from './token.service';
 export class AuthService {
 
   auth: boolean = false;
-  userAuth: UserModel;
+  userAuth!: UserModel;
 
   constructor(private http: HttpClient, private router: Router, private notService: NotificationService, public tokenServ: TokenService) {
-    if (eval(sessionStorage.getItem('auth'))) {
-      this.auth = eval(sessionStorage.getItem('auth'));
-    };
+    this.restoreSession();
+  }
+
+  /** Restaurer la session depuis le sessionStorage */
+  private restoreSession() {
+    const token = sessionStorage.getItem('token');
+    const userJson = sessionStorage.getItem('userAuth');
+    if (token && userJson) {
+      this.auth = true;
+      this.tokenServ.token = token;
+      this.userAuth = JSON.parse(userJson);
+      this.tokenServ.statut = this.userAuth.statut ?? 1;
+    }
+  }
+
+  /** Sauvegarder la session dans le sessionStorage */
+  private saveSession() {
+    sessionStorage.setItem('auth', 'true');
+    sessionStorage.setItem('token', this.tokenServ.token ?? '');
+    sessionStorage.setItem('userAuth', JSON.stringify(this.userAuth));
+  }
+
+  /** Effacer la session du sessionStorage */
+  private clearSession() {
+    sessionStorage.removeItem('auth');
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('userAuth');
   }
 
   /**
@@ -29,64 +52,75 @@ export class AuthService {
    * @method authUser() - Authentifie un user en fct. d'un email et d'un mdp
    */
   authUser(u: UserModel): void {
-    this.http.get('assets/serveur/' + u.compte + '/' + u.mdp + '.json').subscribe(
+    this.http.post<{ token?: string }>(`${environment.apiUrl}/auth/login`, {
+      compte: u.compte,
+      mot_de_passe: u.mdp
+    }).subscribe(
       {
-        next:retour => {
-          if (retour['status'] == '401' || !retour['compte']) {
-            this.tokenServ.token = null;
-            console.log("Echec de la connexion");
+        next: (retour: any) => {
+          if (!retour?.token) {
+            this.tokenServ.token = undefined;
+            console.log('Echec de la connexion');
           } else {
-            this.tokenServ.token = retour['token'];
-            this.userAuth = retour['compte'];
-            if (this.userAuth.statut) this.tokenServ.statut = this.userAuth.statut;
-            console.log(this.tokenServ.statut);
-            this.connexion(null);
+            this.tokenServ.token = retour.token;
+            this.userAuth = { compte: u.compte, email: u.email, statut: 1 } as UserModel;
+            this.tokenServ.statut = this.userAuth.statut ?? 1;
+            this.connexion(retour.token);
             this.router.navigateByUrl('/intranet');
             this.notService.openSnackBar('Bienvenue ' + u.email, 'connexion');
           }
         },
-        error:(er) => console.log(er),
-        complete:() => console.log('Identification réussie')
+        error: (er) => console.log(er),
+        complete: () => console.log('Identification réussie')
       }
-    )
+    );
   }
+
   /** Système d'authentification temporaire */
   authLocalUser(u: UserModel) {
-      this.http.get(`assets/serveur/${u.compte}@${u.mdp}.json`).subscribe(
-        {
-          next: (user) => {
-            this.tokenServ.token = user['token'];
-            this.userAuth = user;
-            if (this.userAuth.statut) this.tokenServ.statut = this.userAuth.statut;
-            this.connexion(null);
-          },
-          error: (er) => this.notService.openSnackBar('Erreur dans les paramètres de connexion', 'Connexion'),
-          complete: () => {
-            this.router.navigateByUrl('/intranet');
-            this.notService.openSnackBar('Bienvenue ' + u.email, 'connexion');
+    this.http.post<{ token?: string }>(`${environment.apiUrl}/auth/login`, {
+      compte: u.compte,
+      mot_de_passe: u.mdp
+    }).subscribe(
+      {
+        next: (user: any) => {
+          if (!user?.token) {
+            this.notService.openSnackBar('Erreur dans les paramètres de connexion', 'Connexion');
+            return;
           }
+          this.tokenServ.token = user.token;
+          this.userAuth = { compte: u.compte, email: u.email, statut: 1 } as UserModel;
+          this.tokenServ.statut = this.userAuth.statut ?? 1;
+          this.connexion(user.token);
+        },
+        error: (er) => this.notService.openSnackBar('Erreur dans les paramètres de connexion', 'Connexion'),
+        complete: () => {
+          this.router.navigateByUrl('/intranet');
+          this.notService.openSnackBar('Bienvenue ' + u.email, 'connexion');
         }
-      );
+      }
+    );
   }
+
   /**
    * Déconnecter l'utilisateur
    */
   deconnexion() {
     this.auth = false;
-    this.tokenServ.token = null;
+    this.tokenServ.token = undefined;
     this.tokenServ.statut = 0;
+    this.clearSession();
     this.router.navigateByUrl('/');
-    sessionStorage.setItem('auth', null);
   }
+
   /**
    * Connecter un utilisateur
    */
-  connexion(token) {
-    sessionStorage.setItem('auth', 'true');
+  connexion(token:string | null) {
     this.auth = true;
-    console.log("Auth", this.auth);
     if (token) {
       this.tokenServ.token = token;
     }
+    this.saveSession();
   }
 }

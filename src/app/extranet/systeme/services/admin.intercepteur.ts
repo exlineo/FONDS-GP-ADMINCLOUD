@@ -6,7 +6,7 @@ import { TokenService } from './token.service';
 
 @Injectable()
 export class AdminIntercepteur implements HttpInterceptor {
-  entetes: object;
+  entetes!: object;
   /**
    * Interepteur qui ajouter un token d'identification à chaque requête HTTP sortante
    * L'intercepteur clone un requête, transforme la requête clonée et l'envoie
@@ -32,7 +32,7 @@ export class AdminIntercepteur implements HttpInterceptor {
       return new Observable();
     }
   }
-  condition(r):boolean{
+  condition(r:any):boolean{
     let bool:boolean = false;
     // la requête ne concerne pas une mise à jour des données
     // Corriger plus tard le traitement sur l'url

@@ -8,3 +8,6 @@ export interface UserModelI {
     created?: number;
     updated?: number;
 }
+
+// Type alias for backward compatibility
+export type UserModel = UserModelI;

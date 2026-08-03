@@ -1,34 +1,49 @@
-import { Component, OnInit } from '@angular/core';
-import { TokenService } from 'src/app/extranet/systeme/services/token.service';
-import { CloudGetService } from '../systeme/services/cloud-get.service';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Router } from '@angular/router';
+import { TokenService } from '../../extranet/systeme/services/token.service';
+import { GetApiService } from '../systeme/services/get-api.service';
 
 @Component({
-  selector: 'app-scan',
-  templateUrl: './scan.component.html',
-  styleUrls: ['./scan.component.css']
+    selector: 'app-scan',
+    templateUrl: './scan.component.html',
+    styleUrls: ['./scan.component.css'],
+    changeDetection: ChangeDetectionStrategy.Default,
+    standalone: false
 })
 export class ScanComponent implements OnInit {
 
-  dir:string; // Dossier en cours de scan
+  dir!:string; // Dossier en cours de scan
   idcollection:number = -1;
 
-  constructor(public get:CloudGetService, public token:TokenService) { }
+  constructor(
+    public get: GetApiService,
+    public token: TokenService,
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
     // this.cloud.getFolders();
   }
+
   // Get folders on cloud
-  scanFold(dir:string){
+  scanFold(dir: string) {
     this.dir = dir;
     this.get.scanFolder(dir);
   }
-  setIdCollection(e:any){
-    if(e.target.value != -1){
-      this.get.collection.idcollection = e.target.value;
+
+  setIdCollection(e: any) {
+    if (e.target.value != -1 && this.get.collection) {
+      this.get.collection.id = e.target.value;
     }
   }
+
   /** Créer une nouvelle collection ou en mettre une à jour */
-  setCollection(){
+  setCollection() {
     console.log(this.get.collection);
+  }
+
+  /** Naviguer vers le mappage des métadonnées */
+  goToMapping(): void {
+    this.router.navigate(['intranet', 'mapping']);
   }
 }

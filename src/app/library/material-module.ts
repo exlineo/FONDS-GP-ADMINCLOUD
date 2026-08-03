@@ -1,17 +1,21 @@
 import { NgModule } from '@angular/core';
 
-import { MatLegacyDialogModule as MatDialogModule } from '@angular/material/legacy-dialog';
+import { MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { MatLegacyProgressSpinnerModule as MatProgressSpinnerModule } from '@angular/material/legacy-progress-spinner';
-import { MatLegacySnackBarModule as MatSnackBarModule } from '@angular/material/legacy-snack-bar';
-import { MatLegacyTooltipModule as MatTooltipModule } from '@angular/material/legacy-tooltip';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatRippleModule } from '@angular/material/core';
-import { MatLegacyChipsModule as MatChipsModule } from '@angular/material/legacy-chips';
-import { MatLegacyTableModule as MatTableModule } from '@angular/material/legacy-table';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatTableModule } from '@angular/material/table';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
 
 @NgModule({
+    imports:[MatExpansionModule],
     exports: [
         MatTableModule,
         MatExpansionModule,
@@ -19,10 +23,13 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
         MatChipsModule,
         MatDialogModule,
         MatIconModule,
+        MatInputModule,
+        MatButtonModule,
         MatProgressSpinnerModule,
         MatRippleModule,
         MatSnackBarModule,
         MatTooltipModule,
+        MatFormFieldModule
     ]
 })
 export class MaterialModule { }
