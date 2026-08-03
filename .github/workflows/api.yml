@@ -1,7 +1,7 @@
 on:
   push:
     branches:
-      - API
+      - api
 name: 🚀 Build et mise en production
 jobs:
   web-deploy:
