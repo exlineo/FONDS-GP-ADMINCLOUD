@@ -174,20 +174,23 @@ export class GetApiService {
 
     // Create series
     if (nema.series) {
-      let series:Array<any> = [];
-      if (nema.series.indexOf(',') != -1) {
-        series = nema.series.split(',');
-      } else if (nema.series.indexOf(';') != -1) {
-        series = nema.series.split(';');
-      } else if(Array.isArray(nema.series)){
-        series.concat(nema.series);
+      let series: Array<string> = [];
+      if (Array.isArray(nema.series)) {
+        series = nema.series;
+      } else if (typeof nema.series === 'string') {
+        if (nema.series.indexOf(',') !== -1) {
+          series = nema.series.split(',');
+        } else if (nema.series.indexOf(';') !== -1) {
+          series = nema.series.split(';');
+        } else {
+          series = [nema.series];
+        }
       }
       series.forEach((s: string) => {
-        console.log(series, s);
-          if (!this.scannedCollection.series.includes(s.trim())) {
-            this.scannedCollection.series.push(s.trim())
+        const trimmed = s.trim();
+        if (trimmed && !this.scannedCollection.series.includes(trimmed)) {
+          this.scannedCollection.series.push(trimmed);
         }
-
       });
     }
     // Add notices ids to collection list of notices
@@ -196,11 +199,19 @@ export class GetApiService {
     if (this.scannedCollection.titre.length == 0 && nema.collection_name) this.scannedCollection.titre = nema.collection_name;
     if (this.scannedCollection.alias.length == 0 && nema.set_name) this.scannedCollection.alias = nema.set_name.toLowerCase().replace(' ', '-');
     if (this.scannedCollection.setname.length == 0 && nema.set_name) this.scannedCollection.setname = nema.set_name;
-    if (this.scannedCollection.createur.length == 0 && nema.collection_manager) this.scannedCollection.createur = nema.collection_manager;
+    if (this.scannedCollection.createur.length == 0) {
+      const creator = nema.collection_manager || nema.creator || dc.creator;
+      if (creator) this.scannedCollection.createur = Array.isArray(creator) ? creator[0] : creator;
+    }
     if (!this.scannedCollection.date) this.scannedCollection.date = Date.now();
     if (this.scannedCollection.description.length == 0 && nema.collection_infos) this.scannedCollection.description = nema.collection_infos;
     if (!this.scannedCollection.fonds && nema.collection_funds) this.scannedCollection.fonds = nema.collection_funds;
-    if (dc.language) this.scannedCollection.langue = dc.language;
+    if (dc.language && !this.scannedCollection.lang) {
+      const langMap: Record<string, string> = { 'fr': 'fr_FR', 'en': 'en_UK', 'de': 'de_DE', 'oc': 'oc_OC' };
+      const raw = Array.isArray(dc.language) ? dc.language[0] : dc.language;
+      const code = raw.trim().toLowerCase().slice(0, 2);
+      this.scannedCollection.lang = langMap[code] ?? 'fr_FR';
+    }
     if (!this.scannedCollection.publisher && (nema.publisher || nema.who_scans)) this.scannedCollection.publisher = nema.publisher ? nema.publisher : nema.who_scans;
     if (dc.format && (dc.format.indexOf('video') != -1 || dc.format.indexOf('audio') != -1)) this.scannedCollection.type = 'multimedia';
   }

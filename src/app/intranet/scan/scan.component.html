@@ -39,7 +39,7 @@
       @for (doc of get.scannedData; track doc; let i = $index) {
       <mat-expansion-panel>
         <mat-expansion-panel-header>
-          <mat-panel-title>{{ i + 1}}</mat-panel-title>
+          <mat-panel-title>{{ i + 1}} - {{ doc.media.file }}</mat-panel-title>
           <mat-panel-description>{{ doc.idnotice }} @if(doc.dc){ {{ doc.dc.title }} }</mat-panel-description>
         </mat-expansion-panel-header>
         @if (doc.dc) {

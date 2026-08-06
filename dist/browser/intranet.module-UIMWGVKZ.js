@@ -162,7 +162,9 @@ var EditApiService = class _EditApiService {
     this.api = environment.apiUrl;
   }
   addCollection(collection, noticesIds) {
-    this.http.post(`${this.apiBase}/collections`, __spreadProps(__spreadValues({}, collection), { notices: noticesIds })).subscribe({
+    const payload = this.toCollectionPayload(collection);
+    payload.notices = noticesIds;
+    this.http.post(`${this.apiBase}/collections`, payload).subscribe({
       next: (r) => console.log(r),
       error: (e) => console.log("Erreur sur le collection", e)
     });
@@ -6483,4 +6485,4 @@ var IntranetModule = class _IntranetModule {
 export {
   IntranetModule
 };
-//# sourceMappingURL=intranet.module-KAAG3FUA.js.map
+//# sourceMappingURL=intranet.module-UIMWGVKZ.js.map

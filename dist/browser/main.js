@@ -5059,7 +5059,7 @@ var routes = [
     { path: "inscription", component: InscriptionComponent }
   ] },
   // { path: 'intranet', loadChildren: () => import('./intranet/intranet.module').then(m => m.IntranetModule), canLoad: [AuthGuard] },
-  { path: "intranet", loadChildren: () => import("./intranet.module-KAAG3FUA.js").then((m) => m.IntranetModule), canLoad: [AuthGuard], canActivate: [AuthGuard] },
+  { path: "intranet", loadChildren: () => import("./intranet.module-UIMWGVKZ.js").then((m) => m.IntranetModule), canLoad: [AuthGuard], canActivate: [AuthGuard] },
   { path: "**", component: Erreur404Component },
   { path: "", redirectTo: "/", pathMatch: "full" }
 ];

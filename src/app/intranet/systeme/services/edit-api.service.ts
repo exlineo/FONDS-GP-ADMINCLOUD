@@ -16,7 +16,9 @@ export class EditApiService {
   }
 
   addCollection(collection: CollectionCloudI, noticesIds: Array<number>) {
-    this.http.post(`${this.apiBase}/collections`, { ...collection, notices:noticesIds }).subscribe({
+    const payload = this.toCollectionPayload(collection);
+    payload.notices = noticesIds;
+    this.http.post(`${this.apiBase}/collections`, payload).subscribe({
       next: r => console.log(r),
       error: e => console.log("Erreur sur le collection", e)
     });
