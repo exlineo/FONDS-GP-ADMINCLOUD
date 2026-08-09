@@ -100,13 +100,38 @@ export class EditApiService {
   private toNoticePayload(notice: NoticeCloudI): any {
     return {
       date: notice.date ?? new Date().toISOString(),
-      prefix: Array.isArray(notice.prefix) ? notice.prefix : [notice.prefix ?? 'oai_dc'],
+      prefix: Array.isArray(notice.prefix) && notice.prefix.length > 0
+        ? notice.prefix
+        : this.detectPrefixes(notice),
       metadonnees: {
         dc: notice.dc,
         nema: notice.nema ?? {},
         media: notice.media ?? {}
       }
     };
+  }
+
+  /**
+   * Detect which OAI prefixes are present in the notice's metadata.
+   * Checks for non-empty metadata objects and maps them to 'oai_' prefix convention.
+   */
+  private detectPrefixes(notice: NoticeCloudI): string[] {
+    const prefixes: string[] = [];
+
+    const metadataKeys: { key: keyof NoticeCloudI; prefix: string }[] = [
+      { key: 'dc', prefix: 'oai_dc' },
+      { key: 'nema', prefix: 'oai_nema' },
+      { key: 'media', prefix: 'oai_media' }
+    ];
+
+    for (const { key, prefix } of metadataKeys) {
+      const value = notice[key];
+      if (value && typeof value === 'object' && Object.keys(value).length > 0) {
+        prefixes.push(prefix);
+      }
+    }
+
+    return prefixes.length > 0 ? prefixes : ['oai_dc'];
   }
 
   private getCollectionLanguage(collection: CollectionCloudI): string {

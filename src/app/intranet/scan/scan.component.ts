@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { TokenService } from '../../extranet/systeme/services/token.service';
 import { GetApiService } from '../systeme/services/get-api.service';
 import { ImportNoticesService } from '../systeme/services/import-notices.service';
+import { NoticeCloudI } from '../systeme/modeles/Types';
 
 @Component({
     selector: 'app-scan',
@@ -62,7 +63,7 @@ export class ScanComponent implements OnInit {
     this.get.importService.importNotices(
       noticesToRetry.map(n => ({
         date: n.date ?? new Date().toISOString().slice(0, 10),
-        prefix: Array.isArray(n.prefix) ? n.prefix : [n.prefix ?? 'oai_dc'],
+        prefix: Array.isArray(n.prefix) && n.prefix.length > 0 ? n.prefix : this.detectPrefixes(n),
         metadonnees: { dc: n.dc, nema: n.nema ?? {}, media: n.media ?? {} }
       }))
     ).then(result => {
@@ -76,5 +77,22 @@ export class ScanComponent implements OnInit {
         }
       }
     });
+  }
+
+  /** Detect prefixes present in a notice's metadata */
+  private detectPrefixes(notice: NoticeCloudI): string[] {
+    const prefixes: string[] = [];
+    const metadataKeys: { key: keyof NoticeCloudI; prefix: string }[] = [
+      { key: 'dc', prefix: 'oai_dc' },
+      { key: 'nema', prefix: 'oai_nema' },
+      { key: 'media', prefix: 'oai_media' }
+    ];
+    for (const { key, prefix } of metadataKeys) {
+      const value = notice[key];
+      if (value && typeof value === 'object' && Object.keys(value).length > 0) {
+        prefixes.push(prefix);
+      }
+    }
+    return prefixes.length > 0 ? prefixes : ['oai_dc'];
   }
 }

@@ -102,6 +102,7 @@ export class GetApiService {
   scanFolder(dir: string): void {
     this.load = true;
     this.scannedCollection = new CollectionCloud();
+    this.notices = []; // Vider les notices précédentes pour éviter les doublons
     this.http.post<any[]>(`${this.apiBase}/xmp`, { body: dir }).subscribe({
       next: (resp) => {
         this.scannedData = resp;
@@ -140,6 +141,8 @@ export class GetApiService {
       if (result.success && result.allIds.length > 0) {
         // Create/update the collection with the returned IDs
         this.set.addCollection(this.scannedCollection, result.allIds);
+        // Vider les notices après création pour éviter un renvoi accidentel
+        this.notices = [];
       }
     } catch (e) {
       console.error('Erreur import notices', e);
@@ -155,7 +158,9 @@ export class GetApiService {
   private toImportPayload(notice: NoticeCloudI): any {
     return {
       date: notice.date ?? new Date().toISOString().slice(0, 10),
-      prefix: Array.isArray(notice.prefix) ? notice.prefix : [notice.prefix ?? 'oai_dc'],
+      prefix: Array.isArray(notice.prefix) && notice.prefix.length > 0
+        ? notice.prefix
+        : this.detectPrefixes(notice),
       metadonnees: {
         dc: notice.dc,
         nema: notice.nema ?? {},
@@ -166,7 +171,11 @@ export class GetApiService {
 
   /** Get data to create a collection from scanned set of data */
   setScannedCollection(n: NoticeCloudI) {
-    // this.notices.push(this.setNotice(n));
+    // Assign prefixes based on metadata present in the notice
+    if (!n.prefix || !Array.isArray(n.prefix) || n.prefix.length === 0) {
+      n.prefix = this.detectPrefixes(n);
+    }
+
     this.notices.push(n);
 
     const nema = n.nema ?? {};
@@ -214,5 +223,36 @@ export class GetApiService {
     }
     if (!this.scannedCollection.publisher && (nema.publisher || nema.who_scans)) this.scannedCollection.publisher = nema.publisher ? nema.publisher : nema.who_scans;
     if (dc.format && (dc.format.indexOf('video') != -1 || dc.format.indexOf('audio') != -1)) this.scannedCollection.type = 'multimedia';
+  }
+
+  /**
+   * Detect which OAI prefixes are present in the notice's metadata.
+   * Maps metadata keys (dc, nema, media, etc.) to their corresponding
+   * OAI prefix identifiers from the loaded configuration.
+   * Falls back to 'oai_' + key convention if configuration is not loaded.
+   */
+  private detectPrefixes(notice: NoticeCloudI): string[] {
+    const prefixes: string[] = [];
+
+    // Map of metadata keys to check in the notice
+    const metadataKeys: { key: keyof NoticeCloudI; fallbackPrefix: string }[] = [
+      { key: 'dc', fallbackPrefix: 'oai_dc' },
+      { key: 'nema', fallbackPrefix: 'oai_nema' },
+      { key: 'media', fallbackPrefix: 'oai_media' }
+    ];
+
+    for (const { key, fallbackPrefix } of metadataKeys) {
+      const value = notice[key];
+      if (value && typeof value === 'object' && Object.keys(value).length > 0) {
+        // Try to find the matching prefix from loaded configuration
+        const configPrefix = this.prefixs.find(
+          p => p.prefix === fallbackPrefix || p.id === key
+        );
+        prefixes.push(configPrefix ? configPrefix.prefix : fallbackPrefix);
+      }
+    }
+
+    // If no metadata found, default to oai_dc
+    return prefixes.length > 0 ? prefixes : ['oai_dc'];
   }
 }
